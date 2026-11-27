@@ -1,1 +1,86 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* Variables globales del tema */
+:root {
+  --bg-principal: #0d1117;
+  --bg-header: #111518;
+  --bg-superficie: #161b20;
+  --bg-superficie-hover: #1c2228;
+  --bg-track-xp: #1b2228;
+
+  --borde-sutil: #1f262b;
+  --borde-interactivo: #262f37;
+
+  --texto-principal: #f8fafc;
+  --texto-secundario: #94a3b8;
+  --texto-tenue: #64748b;
+  --texto-sobre-acento: #051b0d;
+
+  --color-primario: #22c55e;
+  --color-primario-degradado: #16a34a;
+  --brillo-primario: rgba(34, 197, 94, 0.35);
+  --brillo-primario-fuerte: rgba(34, 197, 94, 0.55);
+
+  --color-nivel: #eab308;
+  --bg-nivel: rgba(234, 179, 8, 0.06);
+  --brillo-nivel: rgba(234, 179, 8, 0.25);
+
+  --font-pixel: 'Pixelify Sans', 'Courier New', monospace;
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+[data-theme='light'] {
+  --bg-principal: #f1f5f9;
+  --bg-header: #ffffff;
+  --bg-superficie: #f8fafc;
+  --bg-superficie-hover: #e2e8f0;
+  --bg-track-xp: #e2e8f0;
+
+  --borde-sutil: #cbd5e1;
+  --borde-interactivo: #94a3b8;
+
+  --texto-principal: #0f172a;
+  --texto-secundario: #475569;
+  --texto-tenue: #64748b;
+  --texto-sobre-acento: #ffffff;
+
+  --color-primario: #16a34a;
+  --color-primario-degradado: #15803d;
+  --brillo-primario: rgba(22, 163, 74, 0.2);
+  --brillo-primario-fuerte: rgba(22, 163, 74, 0.35);
+
+  --color-nivel: #ca8a04;
+  --bg-nivel: rgba(202, 138, 4, 0.1);
+  --brillo-nivel: rgba(202, 138, 4, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  font-family: var(--font-sans);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-primario);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
