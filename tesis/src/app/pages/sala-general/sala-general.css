@@ -1,0 +1,80 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.room-page {
+  width: min(100% - 3rem, 1024px);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4rem) 0 3rem;
+}
+
+.room-heading {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.room-kicker {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-primario);
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.room-heading h1 {
+  margin: 0 0 0.65rem;
+  color: var(--texto-principal);
+  font-family: var(--font-pixel);
+  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  line-height: 1.1;
+}
+
+.room-heading p {
+  max-width: 580px;
+  margin: 0 auto;
+  color: var(--texto-secundario);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.world-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.room-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 2rem 0 0;
+  color: var(--texto-tenue);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.room-hint span {
+  color: var(--color-nivel);
+}
+
+@media (max-width: 700px) {
+  .room-page {
+    width: min(100% - 2rem, 600px);
+  }
+}
+
+@media (max-width: 560px) {
+  .world-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .room-hint {
+    align-items: flex-start;
+  }
+}
