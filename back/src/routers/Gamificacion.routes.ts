@@ -1,5 +1,5 @@
 import { Router } from "express";
-import GamificacionController from "../controllers/GamificacionBO";
+import GamificacionController from "../controllers/GamificacionControllers";
 import { authMiddleware } from "../middlewares/AuthMiddleware";
 
 const router = Router();
