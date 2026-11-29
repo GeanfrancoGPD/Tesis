@@ -1,0 +1,99 @@
+<header class="app-header">
+  <div class="header-container">
+    <!-- IZQUIERDA: Marca y Logo -->
+    <a routerLink="/" class="brand">
+      <span class="brand-logo-box" aria-hidden="true">&lt;/&gt;</span>
+      <span class="brand-title pixel-font">Aventura de código</span>
+    </a>
+
+    <!-- ESTADO 1: NO LOGUEADO (Home) -->
+    @if (!estaAutenticado()) {
+      <nav class="auth-actions desktop-only">
+        <a routerLink="/auth" class="btn-login pixel-font">Login</a>
+        <a routerLink="/auth" [queryParams]="{ modo: 'register' }" class="btn-register pixel-font">
+          Register
+        </a>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-toggle mobile-only"
+        (click)="alternarMenuMovil()"
+        aria-label="Abrir menú"
+      >
+        {{ menuMovilAbierto() ? '✕' : '☰' }}
+      </button>
+    }
+
+    <!-- ESTADO 2: LOGUEADO -->
+    @if (estaAutenticado()) {
+      <!-- CENTRO: Nivel y Barra de XP -->
+      <div class="player-progress">
+        <div class="level-badge">
+          <span class="level-label pixel-font">NIVEL</span>
+          <span class="level-number pixel-font">{{ nivelFormateado() }}</span>
+        </div>
+
+        <div class="xp-details">
+          <div class="xp-header">
+            <span class="xp-label">Tu experiencia</span>
+            <span class="xp-values pixel-font">
+              {{ estadisticas().xpActual }} / {{ estadisticas().xpSiguienteNivel }} XP
+            </span>
+          </div>
+
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" [style.width.%]="porcentajeXp()"></div>
+          </div>
+
+          <span class="xp-remaining">
+            {{ xpRestante() }} XP para el nivel {{ estadisticas().nivel + 1 }}
+          </span>
+        </div>
+      </div>
+
+      <!-- DERECHA: Controles Rápidos y Avatar -->
+      <div class="player-controls">
+        <button type="button" class="icon-btn" (click)="alternarTema()" title="Cambiar tema">
+          ☀
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          (click)="alternarSonido()"
+          title="Silenciar / Activar sonido"
+        >
+          {{ estaSilenciado() ? '🔇' : '🔊' }}
+        </button>
+
+        <button
+          type="button"
+          class="avatar-ring"
+          (click)="abrirPerfil.emit()"
+          title="Perfil de jugador"
+        >
+          @if (estadisticas().urlAvatar) {
+            <img [src]="estadisticas().urlAvatar" alt="Avatar" />
+          }
+          <span class="status-dot"></span>
+        </button>
+      </div>
+    }
+  </div>
+
+  <!-- MENÚ DESPLEGABLE MOBILE -->
+  @if (!estaAutenticado() && menuMovilAbierto()) {
+    <div class="mobile-drawer">
+      <a routerLink="/auth" class="btn-login pixel-font" (click)="alternarMenuMovil()"> Login </a>
+      <a
+        routerLink="/auth"
+        [queryParams]="{ modo: 'register' }"
+        class="btn-register pixel-font"
+        (click)="alternarMenuMovil()"
+      >
+        Register
+      </a>
+    </div>
+  }
+</header>

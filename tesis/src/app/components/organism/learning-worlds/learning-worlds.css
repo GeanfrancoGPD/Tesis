@@ -1,0 +1,70 @@
+:host {
+  display: block;
+}
+
+.home-section {
+  padding: 4.75rem 1.5rem;
+  border-bottom: 1px solid var(--borde-sutil);
+}
+
+.worlds-section {
+  background: var(--bg-principal);
+}
+
+.section-inner {
+  width: min(100%, 1050px);
+  margin: 0 auto;
+}
+
+.section-heading {
+  margin-bottom: 2rem;
+}
+
+.section-kicker {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--color-primario);
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  margin: 0 0 0.45rem;
+  color: var(--texto-principal);
+  font-family: var(--font-pixel);
+  font-size: clamp(1.8rem, 4vw, 2.45rem);
+  line-height: 1.2;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.world-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .world-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .home-section {
+    padding: 3.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .world-grid {
+    grid-template-columns: 1fr;
+  }
+}

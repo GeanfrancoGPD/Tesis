@@ -1,0 +1,15 @@
+<article class="world-card">
+  <div class="world-image">
+    <img [src]="imagen()" [alt]="'Mundo ' + titulo()" loading="lazy" />
+    <div class="world-image-shade" aria-hidden="true"></div>
+    <span class="world-concept">{{ concepto() }}</span>
+  </div>
+  <div class="world-card-content">
+    <span class="world-number">Mundo {{ numero() }}</span>
+    <h3>{{ titulo() }}</h3>
+    <p>{{ descripcion() }}</p>
+    <a routerLink="/auth" class="world-link">
+      Explorar mundo <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

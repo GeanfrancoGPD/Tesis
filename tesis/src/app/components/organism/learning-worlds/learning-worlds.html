@@ -1,0 +1,21 @@
+<section class="home-section worlds-section" id="mundos">
+  <div class="section-inner">
+    <header class="section-heading">
+      <span class="section-kicker">02 / Explora los mundos</span>
+      <h2>Temas a tratar</h2>
+      <p>Cuatro mundos para construir tus primeras habilidades de programación.</p>
+    </header>
+
+    <div class="world-grid">
+      @for (mundo of mundos; track mundo.numero) {
+        <app-world-card
+          [numero]="mundo.numero"
+          [titulo]="mundo.titulo"
+          [descripcion]="mundo.descripcion"
+          [concepto]="mundo.concepto"
+          [imagen]="mundo.imagen"
+        />
+      }
+    </div>
+  </div>
+</section>

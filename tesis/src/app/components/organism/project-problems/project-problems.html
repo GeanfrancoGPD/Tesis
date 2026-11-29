@@ -1,0 +1,28 @@
+<section class="home-section project-section" id="proyecto">
+  <div class="section-inner">
+    <header class="section-heading">
+      <span class="section-kicker">01 / El punto de partida</span>
+      <h2>Por qué surge el proyecto</h2>
+      <p>Aprender a programar no debería sentirse como un nivel imposible.</p>
+    </header>
+
+    <div class="problem-grid problem-grid-top">
+      @for (problema of problemas.slice(0, 3); track problema.numero) {
+        <app-card
+          [numero]="problema.numero"
+          [titulo]="problema.titulo"
+          [descripcion]="problema.descripcion"
+        />
+      }
+    </div>
+    <div class="problem-grid problem-grid-bottom">
+      @for (problema of problemas.slice(3); track problema.numero) {
+        <app-card
+          [numero]="problema.numero"
+          [titulo]="problema.titulo"
+          [descripcion]="problema.descripcion"
+        />
+      }
+    </div>
+  </div>
+</section>

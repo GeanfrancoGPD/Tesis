@@ -1,0 +1,13 @@
+<app-header
+  [estaAutenticado]="usuarioService.estaAutenticado()"
+  [estadisticas]="usuarioService.estadisticas()"
+  (cambiarTema)="temaService.alternarTema()"
+/>
+
+<main class="home-main">
+  <app-home-hero />
+  <app-project-problems />
+  <app-learning-worlds />
+</main>
+
+<app-footer />
