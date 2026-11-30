@@ -1,0 +1,98 @@
+<main class="level-map">
+  <a routerLink="/sala-general" class="back-link">
+    <span aria-hidden="true">←</span>
+    Sala General
+  </a>
+
+  <header class="map-heading">
+    <p class="map-kicker">{{ mapa().mundoNombre }}</p>
+    <h1>Mapa de niveles</h1>
+    <p>Completa cada nivel y prepárate para el desafío final.</p>
+    <span class="map-count">{{ nivelesCompletados() }} / {{ mapa().niveles.length }} completados</span>
+  </header>
+
+  @if (mapa().niveles.length) {
+    <section class="level-path" aria-label="Camino de niveles">
+      <svg
+        class="level-path-wires"
+        [attr.viewBox]="'0 0 600 ' + altoCamino()"
+        [attr.height]="altoCamino()"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <marker
+            id="path-arrow-progress"
+            viewBox="0 0 10 10"
+            refX="7"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto"
+          >
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--color-primario)" />
+          </marker>
+          <marker
+            id="path-arrow-locked"
+            viewBox="0 0 10 10"
+            refX="7"
+            refY="5"
+            markerWidth="6"
+            markerHeight="6"
+            orient="auto"
+          >
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--borde-interactivo)" />
+          </marker>
+        </defs>
+        @for (segmento of segmentosCamino(); track segmento.id) {
+          <path
+            [attr.d]="segmento.d"
+            [class.is-completed]="segmento.estado === 'completado'"
+            [class.is-active]="segmento.estado === 'actual'"
+            [class.is-locked]="segmento.estado === 'bloqueado'"
+            [attr.marker-end]="
+              segmento.estado === 'bloqueado'
+                ? 'url(#path-arrow-locked)'
+                : 'url(#path-arrow-progress)'
+            "
+          />
+        }
+      </svg>
+
+      <div class="level-path-content">
+        @for (nivel of mapa().niveles; track nivel.id; let indice = $index) {
+          <app-level-node
+            [nivel]="nivel"
+            [lado]="indice % 2 === 0 ? 'izquierda' : 'derecha'"
+            [avatar]="avatar()"
+            (seleccionar)="seleccionarNivel.emit($event)"
+          />
+        }
+
+        <div class="final-node" [class.is-available]="mapa().jefeFinalDisponible">
+          <span class="final-tag"><span aria-hidden="true">♛</span> FINAL</span>
+          <div class="final-circle">
+            <span>JEFE</span>
+            <strong>FINAL</strong>
+          </div>
+          <p>
+            {{
+              mapa().jefeFinalDisponible
+                ? 'Desafío final desbloqueado'
+                : 'Completa los ' + mapa().niveles.length + ' niveles'
+            }}
+          </p>
+        </div>
+      </div>
+    </section>
+  } @else {
+    <p class="empty-levels">Este mundo todavía no tiene niveles disponibles.</p>
+  }
+
+  <aside class="grade-note">
+    <span aria-hidden="true">★</span>
+    <p>
+      La nota se calcula sobre 100 puntos y refleja el puntaje obtenido en cada nivel completado.
+    </p>
+  </aside>
+</main>

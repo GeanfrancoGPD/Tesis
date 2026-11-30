@@ -43,7 +43,7 @@
   overflow: hidden;
   padding: 0.25rem;
   border: 1px solid var(--borde-interactivo);
-  border-radius: 0.8rem;
+  border-radius: 0.55rem;
   background: var(--bg-principal);
   transition: border-color 0.2s ease;
 }
@@ -52,12 +52,11 @@
   border-color: var(--color-primario);
 }
 
-.world-icon img {
-  width: 100%;
-  height: 100%;
-  border-radius: 0.55rem;
-  object-fit: cover;
-  image-rendering: pixelated;
+.world-icon span {
+  color: var(--color-primario);
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 .world-title span {
@@ -77,6 +76,13 @@
   font-size: 1.65rem;
   line-height: 1.15;
   transition: color 0.2s ease;
+}
+
+.world-title small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--texto-secundario);
+  font-size: 0.78rem;
 }
 
 .world-card:hover .world-title h2 {

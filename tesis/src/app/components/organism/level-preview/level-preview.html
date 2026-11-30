@@ -1,0 +1,33 @@
+<div class="preview-backdrop" (click)="cerrar.emit()" (keydown.escape)="cerrar.emit()">
+  <section
+    class="preview-dialog"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="'level-preview-' + nivel().id"
+    (click)="$event.stopPropagation()"
+  >
+    <button
+      type="button"
+      class="preview-close"
+      aria-label="Cerrar vista previa"
+      (click)="cerrar.emit()"
+    >
+      ×
+    </button>
+
+    <span class="preview-kicker">Vista de nivel</span>
+    <h2 [id]="'level-preview-' + nivel().id">{{ nivel().nombre }}</h2>
+    <p class="preview-description">{{ nivel().descripcion }}</p>
+
+    @if (nivel().nota !== null) {
+      <p class="preview-grade">Nota: <strong>{{ nivel().nota }}/100</strong></p>
+    } @else {
+      <p class="preview-grade pending">Este nivel aún no tiene nota.</p>
+    }
+
+    <p class="preview-placeholder">
+      El contenido interactivo del nivel se conectará aquí en la siguiente etapa.
+    </p>
+    <button type="button" class="preview-action" (click)="cerrar.emit()">Volver al mapa</button>
+  </section>
+</div>

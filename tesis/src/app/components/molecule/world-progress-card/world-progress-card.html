@@ -1,11 +1,12 @@
 <article class="world-card">
   <div class="world-info">
     <div class="world-icon">
-      <img [src]="mundo().imagen" [alt]="'Ilustración del mundo ' + mundo().nombre" loading="lazy" />
+      <span aria-hidden="true">{{ mundo().orden }}</span>
     </div>
     <div class="world-title">
-      <span>Mundo {{ mundo().numero }}</span>
-      <h2>{{ mundo().nombre }}</h2>
+      <span>Mundo {{ mundo().orden }}</span>
+      <h2>{{ mundo().titulo }}</h2>
+      <small>{{ mundo().subtitulo }}</small>
     </div>
   </div>
 
@@ -13,7 +14,9 @@
 
   <div class="world-progress">
     <div class="progress-labels">
-      <span>{{ mundo().retosCompletados }} de {{ mundo().totalRetos }} retos completados</span>
+      <span>
+        {{ mundo().sesiones_completadas }} de {{ mundo().total_sesiones }} niveles completados
+      </span>
       <strong>{{ porcentaje() }}%</strong>
     </div>
     <div
@@ -22,14 +25,14 @@
       [attr.aria-valuenow]="porcentaje()"
       aria-valuemin="0"
       aria-valuemax="100"
-      [attr.aria-label]="'Progreso en ' + mundo().nombre"
+      [attr.aria-label]="'Progreso en ' + mundo().titulo"
     >
       <span class="progress-fill" [style.width.%]="porcentaje()"></span>
     </div>
   </div>
 
   <button type="button" class="world-action" (click)="abrirMundo.emit(mundo())">
-    <span>{{ mundo().retosCompletados ? 'Continuar aventura' : 'Explorar mundo' }}</span>
+    <span>{{ mundo().sesiones_completadas ? 'Continuar aventura' : 'Explorar mundo' }}</span>
     <span aria-hidden="true">→</span>
   </button>
 </article>

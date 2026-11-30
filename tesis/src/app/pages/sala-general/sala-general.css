@@ -47,6 +47,32 @@
   gap: 1.5rem;
 }
 
+.room-state {
+  display: grid;
+  min-height: 12rem;
+  place-content: center;
+  gap: 1rem;
+  color: var(--texto-secundario);
+  text-align: center;
+}
+
+.room-error p {
+  margin: 0;
+  color: var(--texto-principal);
+}
+
+.room-error button {
+  justify-self: center;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--color-primario);
+  border-radius: 0.6rem;
+  background: var(--color-primario);
+  color: var(--texto-sobre-acento);
+  cursor: pointer;
+  font-family: var(--font-pixel);
+  font-weight: 700;
+}
+
 .room-hint {
   display: flex;
   align-items: center;

@@ -1,0 +1,222 @@
+:host {
+  display: block;
+}
+
+.level-map {
+  width: min(100% - 3rem, 1100px);
+  margin: 0 auto;
+  padding: 2rem 0 3.5rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--texto-secundario);
+  font-family: var(--font-pixel);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--color-primario);
+}
+
+.map-heading {
+  max-width: 700px;
+  margin: 2rem auto 2.5rem;
+  text-align: center;
+}
+
+.map-kicker {
+  margin: 0 0 0.4rem;
+  color: var(--color-primario);
+  font-family: var(--font-pixel);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.map-heading h1 {
+  margin: 0;
+  color: var(--texto-principal);
+  font-family: var(--font-pixel);
+  font-size: clamp(2.4rem, 7vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.map-heading > p:not(.map-kicker) {
+  margin: 0.85rem auto 0;
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.map-count {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--borde-sutil);
+  border-radius: 999px;
+  background: var(--bg-superficie);
+  color: var(--texto-secundario);
+  font-size: 0.8rem;
+}
+
+.level-path {
+  position: relative;
+  width: min(100%, 600px);
+  margin: 0 auto;
+}
+
+.level-path-wires {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.level-path-wires path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.level-path-wires path.is-completed {
+  filter: drop-shadow(0 0 6px var(--brillo-primario));
+  stroke: var(--color-primario);
+  stroke-width: 4px;
+}
+
+.level-path-wires path.is-active {
+  filter: drop-shadow(0 0 8px var(--brillo-primario-fuerte));
+  stroke: var(--color-primario);
+  stroke-width: 4px;
+}
+
+.level-path-wires path.is-locked {
+  stroke: var(--borde-interactivo);
+  stroke-dasharray: 6 6;
+  stroke-width: 3px;
+}
+
+.level-path-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.final-node {
+  position: relative;
+  display: flex;
+  height: 160px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0.65rem;
+  text-align: center;
+}
+
+.final-tag {
+  position: absolute;
+  top: 0.35rem;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.55rem;
+  transform: translateX(-50%);
+  border: 1px solid #7f1d1d;
+  border-radius: 0.4rem;
+  background: #450a0a;
+  color: var(--color-nivel);
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.final-circle {
+  display: flex;
+  width: 6.5rem;
+  height: 6.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #7f1d1d;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--bg-superficie), rgb(127 29 29 / 25%));
+  color: #fecaca;
+  font-family: var(--font-pixel);
+  font-size: 1.2rem;
+  line-height: 1.1;
+}
+
+.final-circle strong {
+  font-size: 1.35rem;
+}
+
+.final-node p {
+  margin: 0.45rem 0 0;
+  color: var(--texto-tenue);
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.final-node.is-available .final-circle {
+  border-color: var(--color-primario);
+  box-shadow: 0 0 18px var(--brillo-primario);
+  color: var(--color-primario);
+}
+
+.final-node.is-available p {
+  color: var(--color-primario);
+}
+
+.empty-levels {
+  padding: 2rem;
+  border: 1px dashed var(--borde-interactivo);
+  border-radius: 0.9rem;
+  color: var(--texto-secundario);
+  text-align: center;
+}
+
+.grade-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  max-width: 600px;
+  margin: 1.5rem auto 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--borde-sutil);
+  border-radius: 0.75rem;
+  background: var(--bg-superficie);
+  color: var(--texto-secundario);
+}
+
+.grade-note > span {
+  color: var(--color-nivel);
+}
+
+.grade-note p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 600px) {
+  .level-map {
+    width: min(100% - 2rem, 520px);
+    padding-top: 1.25rem;
+  }
+
+  .map-heading {
+    margin: 1.5rem auto 2rem;
+  }
+}

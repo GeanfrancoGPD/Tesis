@@ -1,0 +1,94 @@
+:host {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+}
+
+.preview-backdrop {
+  display: grid;
+  min-height: 100%;
+  place-items: center;
+  overflow-y: auto;
+  padding: 1rem;
+  background: rgb(0 0 0 / 72%);
+  backdrop-filter: blur(5px);
+}
+
+.preview-dialog {
+  position: relative;
+  width: min(100%, 520px);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--borde-interactivo);
+  border-radius: 1rem;
+  background: var(--bg-superficie);
+  box-shadow: 0 18px 60px rgb(0 0 0 / 35%);
+  color: var(--texto-principal);
+}
+
+.preview-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--borde-interactivo);
+  border-radius: 0.5rem;
+  background: var(--bg-principal);
+  color: var(--texto-secundario);
+  cursor: pointer;
+  font-size: 1.4rem;
+}
+
+.preview-kicker {
+  color: var(--color-primario);
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.preview-dialog h2 {
+  max-width: 90%;
+  margin: 0.4rem 0 0;
+  font-family: var(--font-pixel);
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.preview-description,
+.preview-placeholder {
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.preview-grade {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--brillo-nivel);
+  border-radius: 0.7rem;
+  background: var(--bg-nivel);
+  color: var(--texto-secundario);
+}
+
+.preview-grade strong {
+  color: var(--color-nivel);
+  font-family: var(--font-pixel);
+}
+
+.preview-grade.pending {
+  border-color: var(--borde-sutil);
+  background: var(--bg-principal);
+}
+
+.preview-action {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--color-primario);
+  border-radius: 0.65rem;
+  background: var(--color-primario);
+  color: var(--texto-sobre-acento);
+  cursor: pointer;
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  font-weight: 700;
+}

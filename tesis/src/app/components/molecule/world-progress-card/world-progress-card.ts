@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { WorldMockup } from '../../../interfaces/world.interface';
+import { Mundo } from '../../../interfaces/world.interface';
 
 @Component({
   imports: [],
@@ -9,11 +9,13 @@ import { WorldMockup } from '../../../interfaces/world.interface';
   templateUrl: './world-progress-card.html',
 })
 export class WorldProgressCard {
-  mundo = input.required<WorldMockup>();
-  abrirMundo = output<WorldMockup>();
+  mundo = input.required<Mundo>();
+  abrirMundo = output<Mundo>();
 
   readonly porcentaje = computed(() => {
-    const { retosCompletados, totalRetos } = this.mundo();
-    return totalRetos > 0 ? Math.round((retosCompletados / totalRetos) * 100) : 0;
+    const { sesiones_completadas, total_sesiones } = this.mundo();
+    return total_sesiones > 0
+      ? Math.round((sesiones_completadas / total_sesiones) * 100)
+      : 0;
   });
 }

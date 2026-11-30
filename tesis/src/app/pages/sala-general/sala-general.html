@@ -11,21 +11,28 @@
     <p>Elige tu próximo mundo y continúa tu aventura de programación.</p>
   </header>
 
-  <section class="world-grid" aria-label="Mundos de aprendizaje">
-    @for (mundo of mundos; track mundo.id) {
-      <app-world-progress-card
-        [mundo]="mundo"
-        (abrirMundo)="seleccionarMundo($event)"
-      />
-    }
-  </section>
+  @if (cargando()) {
+    <p class="room-state" role="status">Cargando mundos...</p>
+  } @else if (error()) {
+    <div class="room-state room-error" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="cargarMundos()">Reintentar</button>
+    </div>
+  } @else if (mundos().length === 0) {
+    <p class="room-state">Todavía no hay mundos disponibles.</p>
+  } @else {
+    <section class="world-grid" aria-label="Mundos de aprendizaje">
+      @for (mundo of mundos(); track mundo.id) {
+        <app-world-progress-card
+          [mundo]="mundo"
+          (abrirMundo)="seleccionarMundo($event)"
+        />
+      }
+    </section>
+  }
 
   <p class="room-hint">
     <span aria-hidden="true">✦</span>
     Cada reto completado suma XP y te acerca al siguiente nivel.
   </p>
 </main>
-
-@if (mundoSeleccionado(); as mundo) {
-  <app-world-preview [mundo]="mundo" (cerrar)="cerrarVistaMundo()" />
-}
