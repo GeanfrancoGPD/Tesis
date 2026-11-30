@@ -1,0 +1,26 @@
+<app-header
+  [estaAutenticado]="usuarioService.estaAutenticado()"
+  [estadisticas]="usuarioService.estadisticas()"
+  (cambiarTema)="alternarTema()"
+/>
+
+@if (cargando()) {
+  <main class="levels-state" role="status">Cargando el mapa del mundo...</main>
+} @else if (error()) {
+  <main class="levels-state levels-error" role="alert">
+    <p>{{ error() }}</p>
+    <button type="button" (click)="cargarDeNuevo()">Reintentar</button>
+  </main>
+} @else if (mapa(); as mapaNiveles) {
+  <app-level-map
+    [mapa]="mapaNiveles"
+    [avatar]="usuarioService.estadisticas().urlAvatar ?? null"
+    (seleccionarNivel)="seleccionarNivel($event)"
+  />
+}
+
+<app-footer />
+
+@if (nivelSeleccionado(); as nivel) {
+  <app-level-preview [nivel]="nivel" (cerrar)="cerrarNivel()" />
+}

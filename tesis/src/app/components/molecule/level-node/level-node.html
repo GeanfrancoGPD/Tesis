@@ -1,0 +1,77 @@
+<article
+  class="path-level"
+  [class.side-left]="lado() === 'izquierda'"
+  [class.side-right]="lado() === 'derecha'"
+  [class.is-locked]="nivel().estado === 'bloqueado'"
+>
+  <div class="level-meta">
+    <span class="meta-index">Nivel {{ nivel().numero }}</span>
+    <strong class="meta-title">{{ nivel().nombre }}</strong>
+
+    @switch (nivel().estado) {
+      @case ('completado') {
+        <span class="meta-status is-completed">
+          <span aria-hidden="true">✓</span>
+          Completado
+        </span>
+      }
+      @case ('actual') {
+        <span class="meta-status is-active">Tu siguiente reto</span>
+        <button
+          type="button"
+          class="meta-action"
+          [attr.aria-label]="'Continuar ' + nivel().nombre"
+          (click)="seleccionar.emit(nivel())"
+        >
+          Continuar <span aria-hidden="true">→</span>
+        </button>
+      }
+      @default {
+        <span class="meta-status is-locked">
+          <span aria-hidden="true">🔒</span>
+          Bloqueado
+        </span>
+      }
+    }
+  </div>
+
+  <div
+    class="node-wrap"
+    [class.is-completed]="nivel().estado === 'completado'"
+    [class.is-active]="nivel().estado === 'actual'"
+    [class.is-locked]="nivel().estado === 'bloqueado'"
+  >
+    @if (nivel().estado === 'completado' && nivel().nota !== null) {
+      <span class="score-badge" aria-label="Nota obtenida">
+        <span aria-hidden="true">★</span> {{ nivel().nota }}/100
+      </span>
+    }
+
+    @if (nivel().estado === 'bloqueado') {
+      <span class="lock-badge" aria-hidden="true">🔒</span>
+    }
+
+    <button
+      type="button"
+      class="node-circle"
+      [disabled]="nivel().estado === 'bloqueado'"
+      [attr.aria-label]="'Abrir nivel ' + nivel().numero + ': ' + nivel().nombre"
+      (click)="seleccionar.emit(nivel())"
+    >
+      @if (nivel().estado === 'bloqueado') {
+        <span aria-hidden="true">🔒</span>
+      } @else {
+        <span>{{ numeroFormateado() }}</span>
+      }
+    </button>
+
+    @if (nivel().estado === 'actual' && avatar()) {
+      <div class="node-mascot" aria-hidden="true">
+        <div class="mascot-image">
+          <img [src]="avatar()" alt="" />
+        </div>
+        <span>¡Aquí!</span>
+      </div>
+    }
+  </div>
+</article>
