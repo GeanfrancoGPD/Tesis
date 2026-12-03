@@ -70,6 +70,50 @@
     "orderArray": ["nombre_usuario"]
   },
 
+  "getMundos": {
+    "query": "SELECT id, orden, titulo, subtitulo, descripcion, nombre_gema, icono_slug FROM mundos ORDER BY orden ASC",
+    "structure_params": {},
+    "orderArray": []
+  },
+  "getMundoPorId": {
+    "query": "SELECT id, orden, titulo, subtitulo, descripcion, nombre_gema, icono_slug FROM mundos WHERE id = $1",
+    "structure_params": {
+      "id": "string"
+    },
+    "orderArray": ["id"]
+  },
+  "crearMundo": {
+    "query": "INSERT INTO mundos (orden, titulo, subtitulo, descripcion, nombre_gema, icono_slug) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, orden, titulo, subtitulo, descripcion, nombre_gema, icono_slug",
+    "structure_params": {
+      "orden": "number",
+      "titulo": "string",
+      "subtitulo": "string",
+      "descripcion": "string",
+      "nombre_gema": "string",
+      "icono_slug": "string"
+    },
+    "orderArray": ["orden", "titulo", "subtitulo", "descripcion", "nombre_gema", "icono_slug"]
+  },
+  "actualizarMundo": {
+    "query": "UPDATE mundos SET orden = $1, titulo = $2, subtitulo = $3, descripcion = $4, nombre_gema = $5, icono_slug = $6 WHERE id = $7 RETURNING id, orden, titulo, subtitulo, descripcion, nombre_gema, icono_slug",
+    "structure_params": {
+      "orden": "number",
+      "titulo": "string",
+      "subtitulo": "string",
+      "descripcion": "string",
+      "nombre_gema": "string",
+      "icono_slug": "string",
+      "id": "string"
+    },
+    "orderArray": ["orden", "titulo", "subtitulo", "descripcion", "nombre_gema", "icono_slug", "id"]
+  },
+  "eliminarMundo": {
+    "query": "DELETE FROM mundos WHERE id = $1 RETURNING id",
+    "structure_params": {
+      "id": "string"
+    },
+    "orderArray": ["id"]
+  },
   "getMundosConProgreso": {
     "query": "SELECT m.id, m.orden, m.titulo, m.subtitulo, m.descripcion, m.nombre_gema, m.icono_slug, COUNT(s.id)::int AS total_sesiones, COUNT(pu.id) FILTER (WHERE pu.estado = 'completado')::int AS sesiones_completadas, COALESCE(BOOL_OR(s.tipo_sesion = 'guardian' AND pu.estado = 'completado'), false) AS gema_desbloqueada FROM mundos m LEFT JOIN sesiones s ON s.mundo_id = m.id LEFT JOIN progreso_usuarios pu ON pu.sesion_id = s.id AND pu.usuario_id = $1 GROUP BY m.id ORDER BY m.orden ASC",
     "structure_params": {
@@ -84,6 +128,52 @@
       "mundo_id": "string"
     },
     "orderArray": ["usuario_id", "mundo_id"]
+  },
+  "getSesionesCrud": {
+    "query": "SELECT id, mundo_id, orden, titulo, tipo_sesion, xp_recompensa, contenido_teorico, cuestionario_json FROM sesiones ORDER BY mundo_id ASC, orden ASC",
+    "structure_params": {},
+    "orderArray": []
+  },
+  "getSesionCrudPorId": {
+    "query": "SELECT id, mundo_id, orden, titulo, tipo_sesion, xp_recompensa, contenido_teorico, cuestionario_json FROM sesiones WHERE id = $1",
+    "structure_params": {
+      "id": "string"
+    },
+    "orderArray": ["id"]
+  },
+  "crearSesion": {
+    "query": "INSERT INTO sesiones (mundo_id, orden, titulo, tipo_sesion, xp_recompensa, contenido_teorico, cuestionario_json) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id, mundo_id, orden, titulo, tipo_sesion, xp_recompensa, contenido_teorico, cuestionario_json",
+    "structure_params": {
+      "mundo_id": "string",
+      "orden": "number",
+      "titulo": "string",
+      "tipo_sesion": "string",
+      "xp_recompensa": "number",
+      "contenido_teorico": "object",
+      "cuestionario_json": "object"
+    },
+    "orderArray": ["mundo_id", "orden", "titulo", "tipo_sesion", "xp_recompensa", "contenido_teorico", "cuestionario_json"]
+  },
+  "actualizarSesion": {
+    "query": "UPDATE sesiones SET mundo_id = $1, orden = $2, titulo = $3, tipo_sesion = $4, xp_recompensa = $5, contenido_teorico = $6, cuestionario_json = $7 WHERE id = $8 RETURNING id, mundo_id, orden, titulo, tipo_sesion, xp_recompensa, contenido_teorico, cuestionario_json",
+    "structure_params": {
+      "mundo_id": "string",
+      "orden": "number",
+      "titulo": "string",
+      "tipo_sesion": "string",
+      "xp_recompensa": "number",
+      "contenido_teorico": "object",
+      "cuestionario_json": "object",
+      "id": "string"
+    },
+    "orderArray": ["mundo_id", "orden", "titulo", "tipo_sesion", "xp_recompensa", "contenido_teorico", "cuestionario_json", "id"]
+  },
+  "eliminarSesion": {
+    "query": "DELETE FROM sesiones WHERE id = $1 RETURNING id",
+    "structure_params": {
+      "id": "string"
+    },
+    "orderArray": ["id"]
   },
   "getSesionPorId": {
     "query": "SELECT s.id, s.mundo_id, s.orden, s.titulo, s.tipo_sesion, s.xp_recompensa, s.contenido_teorico, s.cuestionario_json, COALESCE(pu.estado, CASE WHEN s.orden = 1 THEN 'activo' ELSE 'bloqueado' END) AS estado, COALESCE(pu.puntaje_obtenido, 0) AS puntaje_obtenido, COALESCE(pu.intentos, 0) AS intentos FROM sesiones s LEFT JOIN progreso_usuarios pu ON pu.sesion_id = s.id AND pu.usuario_id = $1 WHERE s.id = $2",
