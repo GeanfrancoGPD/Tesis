@@ -1,0 +1,71 @@
+<app-header
+  [estaAutenticado]="usuarioService.estaAutenticado()"
+  [estadisticas]="usuarioService.estadisticas()"
+  (cambiarTema)="alternarTema()"
+/>
+
+<main class="lesson-page">
+  @if (cargando()) {
+    <section class="lesson-state" role="status">Cargando el contenido del nivel...</section>
+  } @else if (error() && !sesion()) {
+    <section class="lesson-state lesson-error" role="alert">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="cargarDeNuevo()">Reintentar</button>
+    </section>
+  } @else if (sesion(); as detalle) {
+    <a class="back-link" [routerLink]="['/niveles', detalle.mundo_id]">
+      <span aria-hidden="true">←</span>
+      Volver al mapa de niveles
+    </a>
+
+    <header class="lesson-heading">
+      <p class="lesson-kicker">
+        {{ detalle.tipo_sesion === 'guardian' ? 'Reto guardián' : 'Sesión ' + detalle.orden }}
+      </p>
+      <h1>{{ detalle.titulo }}</h1>
+      <span class="lesson-reward">★ {{ detalle.xp_recompensa }} XP disponibles</span>
+    </header>
+
+    @if (error()) {
+      <p class="submit-error" role="alert">{{ error() }}</p>
+    }
+
+    <app-fase-exploracion
+      [class.phase-hidden]="fase() !== 'exploracion'"
+      [contenido]="detalle.contenido_teorico"
+      (avanzar)="verMiniTest()"
+    />
+
+    <div class="quiz-phase" [class.phase-hidden]="fase() !== 'mini-test'">
+      <button
+        type="button"
+        class="view-cards"
+        [disabled]="enviando()"
+        (click)="verTarjetas()"
+      >
+        <span aria-hidden="true">✓</span>
+        Fase 1: Exploración conceptual
+        <span class="view-cards-action"> (Ver tarjetas)</span>
+      </button>
+
+      <app-mini-test
+        [cuestionario]="detalle.cuestionario_json"
+        [xpRecompensa]="detalle.xp_recompensa"
+        [procesando]="enviando()"
+        (comprobarRespuesta)="comprobarCuestionario($event)"
+      />
+    </div>
+
+    @if (fase() === 'feedback' && resultado(); as resultadoQuiz) {
+      <app-feedback-artur
+        [cuestionario]="detalle.cuestionario_json"
+        [resultado]="resultadoQuiz"
+        [xpGanada]="respuestaBackend()?.xp_ganada_ahora ?? 0"
+        (continuar)="continuar()"
+        (reintentar)="reintentar()"
+      />
+    }
+  }
+</main>
+
+<app-footer />

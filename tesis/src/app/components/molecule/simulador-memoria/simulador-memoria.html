@@ -1,0 +1,35 @@
+<section class="memory-simulator" aria-label="Simulador de memoria RAM">
+  <div class="simulator-heading">
+    <span>Memoria RAM [{{ configuracion().direccion }}]</span>
+    <span class="memory-state">Estado: Activo</span>
+  </div>
+
+  <div class="memory-row">
+    <div class="mascot" aria-hidden="true">
+      <img src="assets/sprites/artur-professor.png" alt="" />
+      <span>Artur</span>
+    </div>
+
+    <div class="memory-cell">
+      <div class="identifier">
+        <span>Identificador:</span>
+        <strong>{{ configuracion().identificador }}</strong>
+      </div>
+      <output class="memory-value" [class.is-changing]="animando()" aria-live="polite">
+        {{ valorFormateado() }}
+      </output>
+      <span class="inferred-type">Tipo inferido: {{ tipoInferido() }}</span>
+    </div>
+  </div>
+
+  @if (acciones().length) {
+    <div class="memory-actions">
+      @for (accion of acciones(); track $index) {
+        <button type="button" (click)="guardar(accion.valor)">
+          <span aria-hidden="true">▶</span>
+          {{ accion.etiqueta }}
+        </button>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,73 @@
+@if (preguntaActual(); as pregunta) {
+  <section class="quiz-panel">
+    <header class="quiz-heading">
+      <div class="quiz-title">
+        <span class="question-badge">Q{{ indicePregunta() + 1 }}</span>
+        <div>
+          <span class="quiz-kicker">Pregunta de comprobación</span>
+          <h2>{{ pregunta.titulo || 'Validación de concepto' }}</h2>
+        </div>
+      </div>
+      <div class="quiz-tags">
+        @if (pregunta.dificultad) {
+          <span class="difficulty">Dificultad: {{ pregunta.dificultad }}</span>
+        }
+        <span class="xp-reward">★ +{{ xpRecompensa() }} XP</span>
+      </div>
+    </header>
+
+    <div class="question-copy">
+      <p class="question-progress">
+        Pregunta {{ indicePregunta() + 1 }} de {{ cuestionario().preguntas.length }}
+      </p>
+      <h3>{{ pregunta.enunciado }}</h3>
+      <p>Selecciona una respuesta y comprueba tu comprensión.</p>
+    </div>
+
+    <fieldset class="answer-options">
+      <legend class="visually-hidden">Opciones de respuesta</legend>
+      @for (opcion of pregunta.opciones; track opcion.id) {
+        <label class="answer-option" [class.is-selected]="opcionSeleccionada() === opcion.id">
+          <input
+            type="radio"
+            [name]="'pregunta-' + pregunta.id"
+            [value]="opcion.id"
+            [checked]="opcionSeleccionada() === opcion.id"
+            [disabled]="procesando()"
+            (change)="seleccionarOpcion(opcion.id)"
+          />
+          <span class="option-letter">{{ opcion.id }}</span>
+          <span class="option-text">{{ opcion.texto }}</span>
+        </label>
+      }
+    </fieldset>
+
+    <footer class="quiz-footer">
+      <p>
+        @if (procesando()) {
+          Registrando tu resultado...
+        } @else {
+          La respuesta y su explicación aparecerán al terminar el cuestionario.
+        }
+      </p>
+      <div class="quiz-actions">
+        <button
+          type="button"
+          class="clear-button"
+          [disabled]="procesando()"
+          (click)="limpiar()"
+        >
+          Limpiar
+        </button>
+        <button
+          type="button"
+          class="submit-button"
+          [disabled]="!opcionSeleccionada() || procesando()"
+          (click)="comprobar()"
+        >
+          Comprobar respuesta <span aria-hidden="true">✓</span>
+        </button>
+      </div>
+    </footer>
+  </section>
+}

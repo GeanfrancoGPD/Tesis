@@ -5,7 +5,6 @@ import { forkJoin } from 'rxjs';
 import { Footer } from '../../components/footer/footer';
 import { HeaderComponent } from '../../components/header/header';
 import { LevelMap } from '../../components/organism/level-map/level-map';
-import { LevelPreview } from '../../components/organism/level-preview/level-preview';
 import { EstadoNivel, MapaNiveles, NivelVista } from '../../interfaces/level.interface';
 import { MundosService } from '../../services/mundosService';
 import { NivelesService } from '../../services/nivelesService';
@@ -13,7 +12,7 @@ import { TemaService } from '../../services/themeService';
 import { UsuarioService } from '../../services/usuarioService';
 
 @Component({
-  imports: [Footer, HeaderComponent, LevelMap, LevelPreview],
+  imports: [Footer, HeaderComponent, LevelMap],
   standalone: true,
   selector: 'app-niveles',
   styleUrl: './niveles.css',
@@ -22,7 +21,6 @@ import { UsuarioService } from '../../services/usuarioService';
 export class Niveles {
   readonly usuarioService = inject(UsuarioService);
   readonly mapa = signal<MapaNiveles | null>(null);
-  readonly nivelSeleccionado = signal<NivelVista | null>(null);
   readonly cargando = signal(true);
   readonly error = signal<string | null>(null);
 
@@ -44,11 +42,9 @@ export class Niveles {
   }
 
   seleccionarNivel(nivel: NivelVista): void {
-    this.nivelSeleccionado.set(nivel);
-  }
-
-  cerrarNivel(): void {
-    this.nivelSeleccionado.set(null);
+    if (nivel.estado !== 'bloqueado') {
+      this.router.navigate(['/nivel', nivel.id]);
+    }
   }
 
   cargarDeNuevo(): void {
@@ -64,8 +60,6 @@ export class Niveles {
     this.cargando.set(true);
     this.error.set(null);
     this.mapa.set(null);
-    this.nivelSeleccionado.set(null);
-
     forkJoin({
       resumen: this.mundosService.obtenerMundos(),
       sesiones: this.nivelesService.obtenerSesiones(mundoId),

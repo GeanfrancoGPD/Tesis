@@ -4,6 +4,7 @@ import { map, Observable } from 'rxjs';
 import { environment } from '../../environments/environment.development';
 import { ApiResponse } from '../interfaces/api.interface';
 import { SesionMundo } from '../interfaces/level.interface';
+import { RespuestaCompletarSesion, SesionDetalle } from '../interfaces/session-content.interface';
 
 @Injectable({ providedIn: 'root' })
 export class NivelesService {
@@ -14,9 +15,31 @@ export class NivelesService {
     const id = encodeURIComponent(mundoId);
     return this.http
       .get<ApiResponse<SesionMundo[]>>(
-        `${this.apiUrl}/gamificacion/mundos/${id}/sesiones`,
+        `${this.apiUrl}/sesiones/mundo/${id}`,
         { withCredentials: true },
       )
       .pipe(map((respuesta) => respuesta.data));
+  }
+
+  obtenerDetalleSesion(sesionId: string): Observable<SesionDetalle> {
+    const id = encodeURIComponent(sesionId);
+    return this.http
+      .get<ApiResponse<SesionDetalle>>(`${this.apiUrl}/sesiones/${id}/detalle`, {
+        withCredentials: true,
+      })
+      .pipe(map((respuesta) => respuesta.data));
+  }
+
+  completarSesion(
+    sesionId: string,
+    aprobado: boolean,
+    puntajeObtenido: number,
+  ): Observable<RespuestaCompletarSesion> {
+    const id = encodeURIComponent(sesionId);
+    return this.http.post<RespuestaCompletarSesion>(
+      `${this.apiUrl}/sesiones/${id}/completar`,
+      { aprobado, puntaje_obtenido: puntajeObtenido },
+      { withCredentials: true },
+    );
   }
 }

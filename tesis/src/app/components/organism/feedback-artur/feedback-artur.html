@@ -1,0 +1,77 @@
+<section class="feedback-panel" [class.is-success]="resultado().aprobado" role="status">
+  <div class="artur-frame">
+    <img src="assets/sprites/artur-professor.png" alt="Artur, tu profesor" />
+    <span>{{ resultado().aprobado ? '¡Genial!' : '¡Tú puedes!' }}</span>
+  </div>
+
+  <div class="feedback-content">
+    <header class="feedback-heading">
+      <div>
+        <p class="feedback-kicker">Artur tiene algo que decirte</p>
+        <h2>
+          @if (resultado().aprobado) {
+            {{ respuestasAnalizadas()[0]?.feedback.titulo_correcto || '¡Excelente razonamiento!' }}
+          } @else {
+            Revisemos el concepto juntos
+          }
+        </h2>
+      </div>
+      @if (resultado().aprobado) {
+        <span class="xp-earned">+{{ xpGanada() }} XP ganados</span>
+      } @else {
+        <span class="score-chip">Puntaje: {{ resultado().puntaje_obtenido }}/100</span>
+      }
+    </header>
+
+    @for (analisis of respuestasAnalizadas(); track analisis.pregunta.id; let indice = $index) {
+      <article class="answer-analysis">
+        <h3>{{ analisis.pregunta.titulo || 'Pregunta ' + (indice + 1) }}</h3>
+        <p class="question-summary">{{ analisis.pregunta.enunciado }}</p>
+        @if (analisis.correcta) {
+          <p class="chosen-explanation is-correct">
+            <strong>{{ analisis.feedback.titulo_correcto }}</strong>
+            {{ analisis.feedback.explicacion_correcta }}
+          </p>
+        } @else {
+          <p class="chosen-explanation is-incorrect">
+            <strong>La opción {{ analisis.opcionElegida?.id }} no es correcta.</strong>
+            {{ analisis.feedback.explicacion_incorrectas }}
+          </p>
+          @if (analisis.opcionCorrecta) {
+            <p class="correct-explanation">
+              <strong>La respuesta correcta es {{ analisis.opcionCorrecta.id }}.</strong>
+              {{ analisis.feedback.explicacion_correcta }}
+            </p>
+          }
+        }
+
+        <details class="other-options">
+          <summary>¿Por qué las demás opciones?</summary>
+          <ul>
+            @for (opcion of analisis.explicacionesIncorrectas; track opcion.id) {
+              <li>
+                <strong>{{ opcion.id }}.</strong>
+                {{ opcion.texto }}
+              </li>
+            }
+          </ul>
+          <p>{{ analisis.feedback.explicacion_incorrectas }}</p>
+        </details>
+      </article>
+    }
+
+    <footer class="feedback-footer">
+      @if (resultado().aprobado) {
+        <p>Desafío superado con éxito. ¡Estás listo para avanzar!</p>
+        <button type="button" class="continue-button" (click)="continuar.emit()">
+          Continuar al siguiente reto <span aria-hidden="true">→</span>
+        </button>
+      } @else {
+        <p>Vuelve a las tarjetas si necesitas repasar y prueba otra vez.</p>
+        <button type="button" class="retry-button" (click)="reintentar.emit()">
+          Reintentar el mini test <span aria-hidden="true">↻</span>
+        </button>
+      }
+    </footer>
+  </div>
+</section>

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feedback Inmediato con Artur — Lección 2.3 — Aventura de código</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              game: {
+                bg: '#0D1117', // 60% Deep terminal black
+                card: '#161B22', // 30% Dark graphite slate
+                cardHover: '#1c222b',
+                border: '#30363D', // Subtle border
+                borderLight: '#484f58',
+                emerald: '#22C55E', // 10% Vibrant emerald green accent
+                emeraldGlow: '#4ade80',
+                emeraldDark: '#15803d',
+                gold: '#FACC15', // Warm gold accent
+                goldMuted: '#ca8a04',
+                textMain: '#F0F6FC',
+                textMuted: '#8B949E',
+                textDim: '#6E7681',
+              },
+              wire: {
+                50: '#fafafa',
+                100: '#f4f4f5',
+                200: '#e4e4e7',
+                300: '#d4d4d8',
+                400: '#a1a1aa',
+                500: '#71717a',
+                600: '#52525b',
+                700: '#3f3f46',
+                800: '#27272a',
+                900: '#18181b',
+                950: '#09090b',
+              },
+            },
+            fontFamily: {
+              pixel: ['"Pixelify Sans"', 'cursive', 'sans-serif'],
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            boxShadow: {
+              'pixel-emerald':
+                '0 0 20px -2px rgba(34, 197, 94, 0.4), 0 0 6px 0 rgba(34, 197, 94, 0.6)',
+              'pixel-gold': '0 0 16px -2px rgba(250, 204, 21, 0.4)',
+              'pixel-card': '0 4px 20px -2px rgba(0, 0, 0, 0.5)',
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      .pixel-crisp {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+      }
+      .pixel-btn-depth {
+        box-shadow:
+          inset -2px -2px 0px 0px rgba(0, 0, 0, 0.45),
+          inset 2px 2px 0px 0px rgba(255, 255, 255, 0.25);
+      }
+      .option-correct-glow {
+        box-shadow:
+          0 0 24px -2px rgba(34, 197, 94, 0.4),
+          inset 0 0 0 1px rgba(34, 197, 94, 0.7);
+      }
+      .artur-banner-glow {
+        box-shadow:
+          0 8px 30px -4px rgba(0, 0, 0, 0.6),
+          0 0 20px -2px rgba(34, 197, 94, 0.25);
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-[1024px] bg-game-bg text-game-textMain font-sans flex flex-col antialiased selection:bg-game-emerald selection:text-game-bg"
+    data-stitch-vh="min-h-[1024px]===min-h-screen"
+  >
+    <!-- Top Navigation Header (Exact parity with State 1 & State 2) -->
+    <header class="w-full bg-game-card border-b border-game-border sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <!-- Left: Back Button & Lesson Metadata -->
+        <div class="flex items-center gap-3.5">
+          <a
+            href="../leccion-quiz/LeccionQuiz.html"
+            class="w-9 h-9 rounded-lg bg-game-bg border border-game-border hover:border-game-emerald hover:text-white flex items-center justify-center text-game-textMuted transition-colors"
+            title="Volver al quiz"
+          >
+            <span class="material-symbols-outlined text-lg">arrow_back</span>
+          </a>
+          <div class="flex flex-col">
+            <span class="text-[11px] font-medium text-game-textMuted leading-tight"
+              >Fundamentos de Programación</span
+            >
+            <h1 class="font-pixel text-base sm:text-lg text-white font-bold leading-tight">
+              Lección 2.3: Declaración y Asignación de Variables
+            </h1>
+          </div>
+        </div>
+
+        <!-- Center: Level Gold Badge & Emerald XP Progress Bar (+25 XP animated) -->
+        <div class="flex items-center gap-4 flex-1 max-w-sm mx-4">
+          <!-- Gold Badge: NIVEL 01 -->
+          <div
+            class="flex flex-col items-center justify-center px-2.5 py-0.5 rounded-lg bg-game-bg border-2 border-game-gold/80 shadow-[0_0_10px_rgba(250,204,21,0.25)] flex-shrink-0"
+          >
+            <span
+              class="font-pixel text-[8px] uppercase tracking-wider text-game-gold/80 font-bold leading-none"
+              >Nivel</span
+            >
+            <span class="font-pixel text-base font-bold text-game-gold leading-tight">01</span>
+          </div>
+
+          <!-- XP Progress Bar Container (Updated to 375 / 500 XP after +25 XP) -->
+          <div class="flex-1 flex flex-col gap-0.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[10px] text-game-textMuted font-medium">Tu experiencia</span>
+              <span class="font-pixel text-[11px] text-game-gold tracking-wider font-bold"
+                >375 / 500 XP (+25!)</span
+              >
+            </div>
+            <div
+              class="w-full h-2.5 rounded-full bg-game-bg border border-game-border overflow-hidden p-0.5"
+            >
+              <div
+                class="h-full bg-gradient-to-r from-game-emerald to-game-emeraldGlow rounded-full shadow-[0_0_10px_rgba(34,197,94,0.7)]"
+                style="width: 75%"
+              ></div>
+            </div>
+            <span class="text-[9px] text-game-textDim">125 XP para el nivel 2</span>
+          </div>
+        </div>
+
+        <!-- Right: Utility Controls (Theme, Sound, Profile Avatar) -->
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button
+            class="w-9 h-9 rounded-lg bg-game-bg border border-game-border hover:border-game-borderLight hover:bg-game-card transition-colors flex items-center justify-center text-game-textMuted hover:text-white"
+            title="Alternar tema"
+          >
+            <span class="material-symbols-outlined text-lg">light_mode</span>
+          </button>
+
+          <button
+            class="w-9 h-9 rounded-lg bg-game-bg border border-game-border hover:border-game-borderLight hover:bg-game-card transition-colors flex items-center justify-center text-game-textMuted hover:text-white"
+            title="Sonido activado"
+          >
+            <span class="material-symbols-outlined text-lg">volume_up</span>
+          </button>
+
+          <!-- Circular Pixel-Art User Profile Avatar (Artur) -->
+          <div class="ml-1 relative cursor-pointer group">
+            <div
+              class="w-9 h-9 rounded-full bg-game-bg border-2 border-game-emerald p-0.5 shadow-[0_0_12px_rgba(34,197,94,0.4)] group-hover:border-game-emeraldGlow transition-colors"
+            >
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrAGF-1bhsfDvbWLTSOxLvW_6wEWCsl6h3VXalH96zy4VUZePSLybYMc6a5bPW8qisjRBHnUZVeoxtaUvXQaCwe8ES_-GpT6DjTgUTPephNhSQZvO8HkyFkn3RI1kAcLuEbeiy_3Up-QqXrUezaTRhenNCiatm6N5GEu8XNzALO85Eu191vY_NYDlImyKd5F6YLtYi2wJhp-t9Ncj9aOM7jREDrJTRttSd0XMGWJMXSmkIqDHDe_775VhE3i9Xow"
+                alt="Perfil Artur"
+                class="w-full h-full object-cover rounded-full pixel-crisp"
+              />
+            </div>
+            <span
+              class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-game-emerald border-2 border-game-card"
+            ></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Workspace -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-6 py-8 flex flex-col justify-start gap-6">
+      <!-- Top Collapsible Bar: Sleek collapsed summary pill -->
+      <div class="w-full flex items-center justify-center">
+        <a
+          href="../leccion-conceptual/LeccionConceptual.html"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-game-card border border-game-border hover:border-game-emerald/70 text-xs font-pixel tracking-wide text-game-textMuted hover:text-white transition-all shadow-sm group"
+        >
+          <span
+            class="w-4 h-4 rounded-full bg-game-emerald/20 text-game-emerald flex items-center justify-center text-[10px] font-bold"
+            >✓</span
+          >
+          <span class="text-game-textMain font-bold"
+            >Fase 1: Exploración Conceptual completada</span
+          >
+          <span class="text-game-emerald group-hover:underline">(Ver tarjetas)</span>
+        </a>
+      </div>
+
+      <!-- Centered Quiz Card Container -->
+      <section
+        class="w-full bg-game-card border border-game-border rounded-2xl p-6 sm:p-8 shadow-pixel-card flex flex-col gap-6"
+      >
+        <!-- Quiz Header: Q1 Badge, Title, Difficulty & Gold +25 XP -->
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-game-border pb-5"
+        >
+          <div class="flex items-center gap-3.5">
+            <!-- Pixel Badge Q1 -->
+            <div
+              class="w-10 h-10 rounded-xl bg-game-bg border-2 border-game-emerald flex items-center justify-center font-pixel text-lg font-bold text-game-emerald shadow-inner"
+            >
+              Q1
+            </div>
+            <div>
+              <span
+                class="font-pixel text-[11px] text-game-emerald uppercase tracking-widest block font-bold"
+              >
+                PREGUNTA DE COMPROBACIÓN
+              </span>
+              <h2 class="font-pixel text-xl sm:text-2xl text-white font-bold tracking-wide">
+                Validación de Concepto de Variable
+              </h2>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 self-start sm:self-auto">
+            <span
+              class="px-2.5 py-1 rounded-md bg-game-bg border border-game-border text-game-textMuted font-mono text-xs"
+            >
+              Dificultad: Inicial
+            </span>
+            <span
+              class="px-2.5 py-1 rounded-md bg-game-bg border border-game-emerald/60 text-game-emerald font-pixel text-xs font-bold flex items-center gap-1 shadow-[0_0_10px_rgba(34,197,94,0.3)]"
+            >
+              <span class="material-symbols-outlined text-sm">verified</span>
+              <span>+25 XP GANADOS</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Question Statement -->
+        <div class="flex flex-col gap-1.5">
+          <h3 class="text-base sm:text-lg font-semibold text-white leading-snug">
+            ¿Cuál es la función primordial de una variable en el flujo de ejecución de un programa?
+          </h3>
+          <p class="text-xs text-game-textDim">
+            Evaluación completada con éxito. Revisa el análisis conceptual de Artur.
+          </p>
+        </div>
+
+        <!-- 4 Multiple-Choice Options with Option B Highlighted in Emerald & others dimmed -->
+        <div class="flex flex-col gap-3">
+          <!-- Option A (Dimmed / Opacity 0.45) -->
+          <div
+            class="flex items-center gap-4 p-3.5 rounded-xl bg-game-bg/60 border border-game-border/60 opacity-45 cursor-not-allowed"
+          >
+            <span
+              class="w-7 h-7 rounded-lg bg-game-card border border-game-border text-game-textDim font-pixel text-xs font-bold flex items-center justify-center flex-shrink-0"
+            >
+              A
+            </span>
+            <span
+              class="text-xs sm:text-sm text-game-textDim font-medium line-through decoration-game-border"
+            >
+              Imprimir automáticamente mensajes en la consola del navegador.
+            </span>
+          </div>
+
+          <!-- Option B (Correct Answer Highlighted with Vibrant Emerald & Pixel Checkmark) -->
+          <div
+            class="flex items-center justify-between gap-4 p-4 rounded-xl bg-game-emerald/10 border-2 border-game-emerald option-correct-glow"
+          >
+            <div class="flex items-center gap-4">
+              <span
+                class="w-7 h-7 rounded-lg bg-game-emerald text-game-bg font-pixel text-xs font-bold flex items-center justify-center flex-shrink-0 shadow-sm"
+              >
+                B
+              </span>
+              <span class="text-xs sm:text-sm text-white font-medium">
+                Almacenar y referenciar un dato en memoria para consultarlo o modificarlo después.
+              </span>
+            </div>
+            <span
+              class="px-2.5 py-1 rounded bg-game-emerald text-game-bg font-pixel text-xs font-bold flex items-center gap-1.5 flex-shrink-0 shadow-sm"
+            >
+              <span>✓</span>
+              <span class="hidden sm:inline">Respuesta Correcta</span>
+              <span>+25 XP</span>
+            </span>
+          </div>
+
+          <!-- Option C (Dimmed / Opacity 0.45) -->
+          <div
+            class="flex items-center gap-4 p-3.5 rounded-xl bg-game-bg/60 border border-game-border/60 opacity-45 cursor-not-allowed"
+          >
+            <span
+              class="w-7 h-7 rounded-lg bg-game-card border border-game-border text-game-textDim font-pixel text-xs font-bold flex items-center justify-center flex-shrink-0"
+            >
+              C
+            </span>
+            <span
+              class="text-xs sm:text-sm text-game-textDim font-medium line-through decoration-game-border"
+            >
+              Compilar el código fuente a lenguaje máquina de forma instantánea.
+            </span>
+          </div>
+
+          <!-- Option D (Dimmed / Opacity 0.45) -->
+          <div
+            class="flex items-center gap-4 p-3.5 rounded-xl bg-game-bg/60 border border-game-border/60 opacity-45 cursor-not-allowed"
+          >
+            <span
+              class="w-7 h-7 rounded-lg bg-game-card border border-game-border text-game-textDim font-pixel text-xs font-bold flex items-center justify-center flex-shrink-0"
+            >
+              D
+            </span>
+            <span
+              class="text-xs sm:text-sm text-game-textDim font-medium line-through decoration-game-border"
+            >
+              Proteger el archivo de código para evitar que otros usuarios lo lean.
+            </span>
+          </div>
+        </div>
+
+        <!-- Artur Feedback Banner / Card (Appearing directly below the options) -->
+        <section
+          class="bg-[#1C2430] border border-game-border border-l-4 border-l-game-emerald rounded-2xl p-5 sm:p-6 artur-banner-glow flex flex-col sm:flex-row items-center sm:items-start gap-5"
+        >
+          <!-- Left: 16-bit pixel-art illustration of Artur smiling & holding an open book -->
+          <div class="relative flex-shrink-0">
+            <div
+              class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-game-bg border-2 border-game-emerald p-1 shadow-pixel-emerald"
+            >
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrAGF-1bhsfDvbWLTSOxLvW_6wEWCsl6h3VXalH96zy4VUZePSLybYMc6a5bPW8qisjRBHnUZVeoxtaUvXQaCwe8ES_-GpT6DjTgUTPephNhSQZvO8HkyFkn3RI1kAcLuEbeiy_3Up-QqXrUezaTRhenNCiatm6N5GEu8XNzALO85Eu191vY_NYDlImyKd5F6YLtYi2wJhp-t9Ncj9aOM7jREDrJTRttSd0XMGWJMXSmkIqDHDe_775VhE3i9Xow"
+                alt="Profesor Artur sonriendo con su libro"
+                class="w-full h-full object-cover rounded-xl pixel-crisp"
+              />
+            </div>
+            <!-- Tiny gold academic star badge -->
+            <div
+              class="absolute -bottom-2 -right-1 bg-game-gold text-game-bg font-pixel text-[10px] font-bold px-2 py-0.5 rounded shadow border border-yellow-300 flex items-center gap-0.5"
+            >
+              <span>★</span>
+              <span>¡Genial!</span>
+            </div>
+          </div>
+
+          <!-- Right: Pedagogical Feedback Text Content -->
+          <div class="flex-1 flex flex-col gap-2 text-center sm:text-left">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h4 class="font-pixel text-xl sm:text-2xl text-game-emerald font-bold tracking-wide">
+                ¡Excelente razonamiento! +25 XP ganados
+              </h4>
+              <span
+                class="font-pixel text-xs text-game-gold font-bold bg-game-gold/10 border border-game-gold/30 px-2 py-0.5 rounded self-center sm:self-auto"
+              >
+                NIVEL COMPLETO (100%)
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-game-textMain leading-relaxed">
+              <strong class="text-white">Opción B es la respuesta exacta:</strong> Tal como viste en
+              el simulador de memoria RAM con la caja etiquetada
+              <code class="font-mono text-game-emerald bg-game-bg px-1 rounded text-xs"
+                >puntosJugador</code
+              >, una variable existe para guardar un valor temporal en memoria y poder consultarlo o
+              modificarlo cuantas veces tu programa lo necesite.
+            </p>
+
+            <p
+              class="text-xs text-game-textMuted leading-relaxed pt-1 border-t border-game-border/60"
+            >
+              <span class="text-game-textDim font-semibold"
+                >¿Por qué las demás son incorrectas?</span
+              >
+              La opción A describe funciones de salida (<code
+                class="font-mono text-xs text-game-textDim"
+                >console.log</code
+              >), la C corresponde a la tarea del compilador o intérprete de JavaScript, y la D
+              refiere a seguridad de ficheros y permisos.
+            </p>
+          </div>
+        </section>
+
+        <!-- Action Footer: Replacing submit with Glowing Gold/Emerald CTA button -->
+        <div
+          class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-game-border"
+        >
+          <div class="flex items-center gap-2 text-xs text-game-textDim">
+            <span class="material-symbols-outlined text-base text-game-emerald">emoji_events</span>
+            <span>Desafío superado con éxito. ¡Estás listo para avanzar!</span>
+          </div>
+
+          <!-- Glowing Gold/Emerald CTA Button 'Continuar al siguiente reto →' -->
+          <a
+            href="../mapa-de-niveles/MapaDeNiveles.html"
+            class="w-full sm:w-auto px-8 py-3.5 font-pixel text-base font-bold bg-gradient-to-r from-game-emerald to-emerald-400 hover:from-game-emeraldGlow hover:to-game-emerald text-game-bg rounded-xl shadow-[0_0_22px_rgba(34,197,94,0.5)] hover:shadow-[0_0_30px_rgba(34,197,94,0.7)] transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-3 pixel-btn-depth"
+          >
+            <span>Continuar al siguiente reto</span>
+            <span class="material-symbols-outlined text-xl">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

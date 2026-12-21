@@ -4,6 +4,7 @@ import { Auth } from './pages/auth/auth';
 import { SalaGeneral } from './pages/sala-general/sala-general';
 import { authenticatedGuard } from './guards/authenticated.guard';
 import { Niveles } from './pages/niveles/niveles';
+import { Nivel } from './pages/nivel/nivel';
 
 export const routes: Routes = [
   {
@@ -22,6 +23,11 @@ export const routes: Routes = [
   {
     path: 'niveles/:mundoId',
     component: Niveles,
+    canActivate: [authenticatedGuard],
+  },
+  {
+    path: 'nivel/:sesionId',
+    component: Nivel,
     canActivate: [authenticatedGuard],
   },
 ];

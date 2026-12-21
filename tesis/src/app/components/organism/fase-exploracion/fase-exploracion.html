@@ -1,0 +1,80 @@
+<section class="exploration">
+  <header class="phase-heading">
+    <div>
+      <span class="phase-icon" aria-hidden="true">▤</span>
+      <h2>Fase 1: Exploración conceptual</h2>
+    </div>
+    <p>Explora cada tarjeta en secuencia para desbloquear el mini test.</p>
+  </header>
+
+  <div class="exploration-cards">
+    @for (tarjeta of tarjetas(); track tarjeta.orden; let indice = $index) {
+      <article
+        class="exploration-card"
+        [class.is-active]="tarjetaActiva() === indice"
+        [class.is-explored]="tarjetasExploradas().has(indice)"
+        [attr.aria-current]="tarjetaActiva() === indice ? 'step' : null"
+      >
+        <button
+          type="button"
+          class="card-select"
+          [disabled]="indice > siguienteTarjeta() && !tarjetasExploradas().has(indice)"
+          [attr.aria-label]="'Explorar tarjeta ' + tarjeta.orden + ': ' + tarjeta.titulo"
+          (click)="activarTarjeta(indice)"
+        >
+          <span class="card-number">{{ tarjeta.orden }}</span>
+          <span class="card-type">{{ tipoTarjeta(tarjeta) }}</span>
+        </button>
+
+        <h3>{{ tarjeta.titulo }}</h3>
+        <p class="card-content">{{ tarjeta.descripcion }}</p>
+
+        @if (tarjeta.badge === 'TEORÍA' && tarjeta.analogia) {
+          <aside class="analogy">
+            <strong><span aria-hidden="true">✦</span> Analogía mental</strong>
+            <p>{{ tarjeta.analogia }}</p>
+          </aside>
+        }
+
+        @if (tarjeta.badge === 'SINTAXIS' && tarjeta.codigo) {
+          <div class="code-example">
+            <div class="code-header">
+              <span>{{ tarjeta.archivo || 'Código' }}</span>
+              <span>TypeScript / JavaScript</span>
+            </div>
+            <pre><code>{{ tarjeta.codigo }}</code></pre>
+          </div>
+        }
+
+        @if (tarjeta.badge === 'SIMULADOR' && tarjeta.simulador) {
+          <app-simulador-memoria
+            [configuracion]="tarjeta.simulador"
+            (valorGuardado)="valorMemoriaGuardado.emit($event)"
+          />
+        }
+
+        <div class="card-footer">
+          <span>
+            @if (tarjetasExploradas().has(indice)) {
+              ✓ Explorada
+            } @else {
+              Selecciona para explorar
+            }
+          </span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </article>
+    }
+  </div>
+
+  <div class="exploration-next">
+    <button type="button" [disabled]="!puedeAvanzar()" (click)="avanzar.emit()">
+      ¡Listo! Ir al Mini Test <span aria-hidden="true">→</span>
+    </button>
+    @if (!puedeAvanzar()) {
+      <span>Explora las tres tarjetas para continuar.</span>
+    } @else {
+      <span>Fase 1 completada · Test de validación desbloqueado</span>
+    }
+  </div>
+</section>
