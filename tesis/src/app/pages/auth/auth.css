@@ -154,6 +154,40 @@
   box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.18);
 }
 
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-input--password {
+  padding-right: 2.75rem;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  background: transparent;
+  color: var(--text-secondary, #9da7b3);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.password-toggle:hover {
+  color: var(--text-primary, #e6edf3);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--accent-secondary, #facc15);
+  outline-offset: 1px;
+}
+
 .btn-primary {
   margin-top: 0.35rem;
   width: 100%;

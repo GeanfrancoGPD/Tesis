@@ -19,6 +19,7 @@ export class Auth {
   modo = signal<'login' | 'register'>('login');
   cargando = signal(false);
   errorMsg = signal<string | null>(null);
+  mostrarPassword = signal(false);
 
   nombreUsuario = '';
   correo = '';
@@ -33,6 +34,11 @@ export class Auth {
   cambiarModo(nuevoModo: 'login' | 'register'): void {
     this.modo.set(nuevoModo);
     this.errorMsg.set(null);
+    this.mostrarPassword.set(false);
+  }
+
+  togglePassword(): void {
+    this.mostrarPassword.update((visible) => !visible);
   }
 
   submit(): void {
