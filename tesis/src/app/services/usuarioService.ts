@@ -14,7 +14,7 @@ export class UsuarioService {
   readonly estadisticas = signal<EstadisticasJugador>({
     nivel: 1,
     xpActual: 0,
-    xpSiguienteNivel: 150,
+    xpSiguienteNivel: 500,
     jefeFinalDerrotado: false,
     urlAvatar: 'assets/sprites/artur-professor.png',
   });
@@ -113,7 +113,7 @@ export class UsuarioService {
     this.estadisticas.set({
       nivel: 1,
       xpActual: 0,
-      xpSiguienteNivel: 150,
+      xpSiguienteNivel: 500,
       jefeFinalDerrotado: false,
       urlAvatar: 'assets/sprites/artur-professor.png',
     });
@@ -125,10 +125,10 @@ export class UsuarioService {
       let nuevoNivel = stats.nivel;
       let metaXp = stats.xpSiguienteNivel;
 
-      if (metaXp > 0 && nuevaXp >= metaXp) {
+      while (metaXp > 0 && nuevaXp >= metaXp) {
         nuevaXp -= metaXp;
         nuevoNivel += 1;
-        metaXp += 150;
+        metaXp = 500;
       }
 
       return {
@@ -138,6 +138,18 @@ export class UsuarioService {
         xpSiguienteNivel: metaXp,
       };
     });
+  }
+
+  actualizarProgresoGamificacion(xpTotal: number, nivelActual: number): void {
+    const nivel = Math.max(1, nivelActual);
+    const xpEnNivel = Math.max(0, xpTotal - (nivel - 1) * 500);
+
+    this.estadisticas.update((actuales) => ({
+      ...actuales,
+      nivel,
+      xpActual: xpEnNivel,
+      xpSiguienteNivel: 500,
+    }));
   }
 
   private establecerSesionDesdeLogin(respuesta: unknown): void {
@@ -169,13 +181,18 @@ export class UsuarioService {
 
   private establecerUsuarioDesdeBackend(valor: Record<string, unknown>): void {
     const nivel = Number(valor['nivel_actual'] ?? valor['nivel'] ?? 1);
+    const xpTotal = Number(valor['xp_total'] ?? valor['xpActual'] ?? 0);
+    const xpActual =
+      valor['xpActual'] !== undefined
+        ? xpTotal
+        : Math.max(0, xpTotal - (nivel - 1) * 500);
     this.estadisticas.set({
       id: valor['id'] === undefined ? undefined : String(valor['id']),
       nombreUsuario: this.valorTexto(valor['nombre_usuario'] ?? valor['nombreUsuario']),
       correo: this.valorTexto(valor['correo']),
       nivel,
-      xpActual: Number(valor['xp_total'] ?? valor['xpActual'] ?? 0),
-      xpSiguienteNivel: Number(valor['xpSiguienteNivel'] ?? nivel * 150),
+      xpActual,
+      xpSiguienteNivel: Number(valor['xpSiguienteNivel'] ?? 500),
       jefeFinalDerrotado: Boolean(valor['jefe_final_derrotado'] ?? valor['jefeFinalDerrotado']),
       urlAvatar: this.valorTexto(valor['urlAvatar']) ?? 'assets/sprites/artur-professor.png',
     });

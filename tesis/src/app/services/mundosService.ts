@@ -12,7 +12,7 @@ export class MundosService {
 
   obtenerMundos(): Observable<ResumenMundos> {
     return this.http
-      .get<ApiResponse<ResumenMundos>>(`${this.apiUrl}/gamificacion/mundos`, {
+      .get<ApiResponse<ResumenMundos>>(`${this.apiUrl}/mundos/progreso`, {
         withCredentials: true,
       })
       .pipe(map((respuesta) => respuesta.data));

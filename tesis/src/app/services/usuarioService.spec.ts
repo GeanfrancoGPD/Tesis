@@ -64,7 +64,7 @@ describe('UsuarioService', () => {
   it('updates player profile signals after a successful profile change', () => {
     service.login('dev@example.com', 'password').subscribe();
     httpTesting.expectOne((request) => request.url.endsWith('/auth/login')).flush({
-      usuario: { id: 'user-1', nombre_usuario: 'dev', nivel_actual: 3, xp_total: 200 },
+      usuario: { id: 'user-1', nombre_usuario: 'dev', nivel_actual: 3, xp_total: 1200 },
     });
 
     service.updateProfile('new-dev', 'new@example.com').subscribe();
@@ -76,6 +76,16 @@ describe('UsuarioService', () => {
       correo: 'new@example.com',
       nivel: 3,
       xpActual: 200,
+    });
+  });
+
+  it('synchronizes XP and level values from the gamification response', () => {
+    service.actualizarProgresoGamificacion(1250, 3);
+
+    expect(service.estadisticas()).toMatchObject({
+      nivel: 3,
+      xpActual: 250,
+      xpSiguienteNivel: 500,
     });
   });
 });

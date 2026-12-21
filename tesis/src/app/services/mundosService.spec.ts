@@ -21,7 +21,7 @@ describe('MundosService', () => {
     let response: unknown;
     service.obtenerMundos().subscribe((data) => (response = data));
 
-    const request = httpTesting.expectOne('http://localhost:5000/api/gamificacion/mundos');
+    const request = httpTesting.expectOne('http://localhost:5000/api/mundos/progreso');
     expect(request.request.method).toBe('GET');
     expect(request.request.withCredentials).toBe(true);
     request.flush({
