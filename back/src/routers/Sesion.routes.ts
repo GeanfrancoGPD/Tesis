@@ -4,6 +4,15 @@ import { authMiddleware } from "../middlewares/AuthMiddleware";
 
 const router = Router();
 
+router.get("/mundo/:mundoId", authMiddleware, (req, res) =>
+  SesionController.getSesionesPorMundo(req, res),
+);
+router.get("/:sesionId/detalle", authMiddleware, (req, res) =>
+  SesionController.getSesionDetalle(req, res),
+);
+router.post("/:sesionId/completar", authMiddleware, (req, res) =>
+  SesionController.completarSesion(req, res),
+);
 router.get("/", authMiddleware, (req, res) =>
   SesionController.getSesiones(req, res),
 );

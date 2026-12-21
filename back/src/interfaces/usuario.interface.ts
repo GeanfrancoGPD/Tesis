@@ -30,6 +30,21 @@ export interface ActualizarUsuarioDTO {
   correo: string;
 }
 
+export interface ActualizarProgresoGamificacionDTO {
+  id: string;
+  xp_total: number;
+  nivel_actual: number;
+  jefe_final_derrotado: boolean;
+}
+
+export interface ProgresoGamificacionUsuarioDTO {
+  id: string;
+  nombre_usuario: string;
+  xp_total: number;
+  nivel_actual: number;
+  jefe_final_derrotado: boolean;
+}
+
 // DTO para actualizar el progreso de gamificación al completar niveles o vencer al jefe
 export interface ActualizarProgresoGamificacionDTO {
   id: string;

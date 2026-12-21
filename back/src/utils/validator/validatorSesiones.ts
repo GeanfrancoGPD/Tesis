@@ -82,6 +82,16 @@ class ValidatorSesiones {
   validateActualizar(payload: unknown) {
     return sesionSchema.extend({ id: zod.string().uuid() }).safeParse(payload);
   }
+
+  validateCompletarSesion(payload: unknown) {
+    return zod
+      .object({
+        sesionId: zod.string().uuid(),
+        aprobado: zod.boolean(),
+        puntaje_obtenido: zod.number().min(0).max(100).optional(),
+      })
+      .safeParse(payload);
+  }
 }
 
 export default new ValidatorSesiones();

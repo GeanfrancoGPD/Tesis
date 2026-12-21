@@ -3,7 +3,9 @@ import {
   Usuario,
   CrearUsuarioDTO,
   ActualizarUsuarioDTO,
+  ActualizarProgresoGamificacionDTO,
   ObtenerUsuarioDTO,
+  ProgresoGamificacionUsuarioDTO,
 } from "../interfaces/usuario.interface";
 
 class UserRepository {
@@ -39,6 +41,17 @@ class UserRepository {
     datos: ActualizarUsuarioDTO,
   ): Promise<ObtenerUsuarioDTO | undefined> {
     const result = await this.db.excecuteNameQuery("actualizarUsuario", datos);
+    return result?.[0];
+  }
+
+  async actualizarProgresoGamificacion(
+    datos: ActualizarProgresoGamificacionDTO,
+  ): Promise<ProgresoGamificacionUsuarioDTO | undefined> {
+    const result =
+      await this.db.excecuteNameQuery<ProgresoGamificacionUsuarioDTO>(
+        "actualizarProgresoGamificacion",
+        datos,
+      );
     return result?.[0];
   }
 

@@ -176,7 +176,7 @@
     "orderArray": ["id"]
   },
   "getSesionPorId": {
-    "query": "SELECT s.id, s.mundo_id, s.orden, s.titulo, s.tipo_sesion, s.xp_recompensa, s.contenido_teorico, s.cuestionario_json, COALESCE(pu.estado, CASE WHEN s.orden = 1 THEN 'activo' ELSE 'bloqueado' END) AS estado, COALESCE(pu.puntaje_obtenido, 0) AS puntaje_obtenido, COALESCE(pu.intentos, 0) AS intentos FROM sesiones s LEFT JOIN progreso_usuarios pu ON pu.sesion_id = s.id AND pu.usuario_id = $1 WHERE s.id = $2",
+    "query": "SELECT s.id, s.mundo_id, s.orden, s.titulo, s.tipo_sesion, s.xp_recompensa, s.contenido_teorico, s.cuestionario_json, COALESCE(pu.estado, CASE WHEN s.orden = 1 THEN 'activo' ELSE 'bloqueado' END) AS estado, COALESCE(pu.puntaje_obtenido, 0) AS puntaje_obtenido, COALESCE(pu.xp_ganada, 0) AS xp_ganada, COALESCE(pu.intentos, 0) AS intentos FROM sesiones s LEFT JOIN progreso_usuarios pu ON pu.sesion_id = s.id AND pu.usuario_id = $1 WHERE s.id = $2",
     "structure_params": {
       "usuario_id": "string",
       "sesion_id": "string"
@@ -222,12 +222,68 @@
     "structure_params": {},
     "orderArray": []
   },
+  "getJefesFinal": {
+    "query": "SELECT j.id, j.mundo_id, m.titulo AS mundo_titulo, j.ronda, j.enunciado_mision, j.plantilla_codigo, j.bloques_opciones, j.pista_artur FROM jefe_final_retos j INNER JOIN mundos m ON m.id = j.mundo_id ORDER BY j.ronda ASC",
+    "structure_params": {},
+    "orderArray": []
+  },
+  "getJefeFinalPorId": {
+    "query": "SELECT j.id, j.mundo_id, m.titulo AS mundo_titulo, j.ronda, j.enunciado_mision, j.plantilla_codigo, j.bloques_opciones, j.pista_artur FROM jefe_final_retos j INNER JOIN mundos m ON m.id = j.mundo_id WHERE j.id = $1",
+    "structure_params": {
+      "id": "string"
+    },
+    "orderArray": ["id"]
+  },
+  "crearJefeFinal": {
+    "query": "INSERT INTO jefe_final_retos (mundo_id, ronda, enunciado_mision, plantilla_codigo, bloques_opciones, pista_artur) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, mundo_id, ronda, enunciado_mision, plantilla_codigo, bloques_opciones, pista_artur",
+    "structure_params": {
+      "mundo_id": "string",
+      "ronda": "number",
+      "enunciado_mision": "string",
+      "plantilla_codigo": "string",
+      "bloques_opciones": "object",
+      "pista_artur": "string"
+    },
+    "orderArray": ["mundo_id", "ronda", "enunciado_mision", "plantilla_codigo", "bloques_opciones", "pista_artur"]
+  },
+  "actualizarJefeFinal": {
+    "query": "UPDATE jefe_final_retos SET mundo_id = $1, ronda = $2, enunciado_mision = $3, plantilla_codigo = $4, bloques_opciones = $5, pista_artur = $6 WHERE id = $7 RETURNING id, mundo_id, ronda, enunciado_mision, plantilla_codigo, bloques_opciones, pista_artur",
+    "structure_params": {
+      "mundo_id": "string",
+      "ronda": "number",
+      "enunciado_mision": "string",
+      "plantilla_codigo": "string",
+      "bloques_opciones": "object",
+      "pista_artur": "string",
+      "id": "string"
+    },
+    "orderArray": ["mundo_id", "ronda", "enunciado_mision", "plantilla_codigo", "bloques_opciones", "pista_artur", "id"]
+  },
+  "eliminarJefeFinal": {
+    "query": "DELETE FROM jefe_final_retos WHERE id = $1 RETURNING id",
+    "structure_params": {
+      "id": "string"
+    },
+    "orderArray": ["id"]
+  },
   "getComentariosPorSesion": {
     "query": "SELECT c.id, c.sesion_id, c.usuario_id, u.nombre_usuario, u.nivel_actual, c.contenido, c.creado_en FROM comentarios_sesion c INNER JOIN usuarios u ON u.id = c.usuario_id WHERE c.sesion_id = $1 ORDER BY c.creado_en DESC",
     "structure_params": {
       "sesion_id": "string"
     },
     "orderArray": ["sesion_id"]
+  },
+  "getComentarios": {
+    "query": "SELECT c.id, c.sesion_id, c.usuario_id, u.nombre_usuario, u.nivel_actual, c.contenido, c.creado_en FROM comentarios_sesion c INNER JOIN usuarios u ON u.id = c.usuario_id ORDER BY c.creado_en DESC",
+    "structure_params": {},
+    "orderArray": []
+  },
+  "getComentarioPorId": {
+    "query": "SELECT c.id, c.sesion_id, c.usuario_id, u.nombre_usuario, u.nivel_actual, c.contenido, c.creado_en FROM comentarios_sesion c INNER JOIN usuarios u ON u.id = c.usuario_id WHERE c.id = $1",
+    "structure_params": {
+      "id": "string"
+    },
+    "orderArray": ["id"]
   },
   "crearComentarioSesion": {
     "query": "INSERT INTO comentarios_sesion (sesion_id, usuario_id, contenido) VALUES ($1, $2, $3) RETURNING id, sesion_id, usuario_id, contenido, creado_en",
@@ -237,5 +293,22 @@
       "contenido": "string"
     },
     "orderArray": ["sesion_id", "usuario_id", "contenido"]
+  },
+  "actualizarComentario": {
+    "query": "UPDATE comentarios_sesion SET contenido = $1 WHERE id = $2 AND usuario_id = $3 RETURNING id, sesion_id, usuario_id, contenido, creado_en",
+    "structure_params": {
+      "contenido": "string",
+      "id": "string",
+      "usuario_id": "string"
+    },
+    "orderArray": ["contenido", "id", "usuario_id"]
+  },
+  "eliminarComentario": {
+    "query": "DELETE FROM comentarios_sesion WHERE id = $1 AND usuario_id = $2 RETURNING id",
+    "structure_params": {
+      "id": "string",
+      "usuario_id": "string"
+    },
+    "orderArray": ["id", "usuario_id"]
   }
 }
