@@ -34,12 +34,20 @@ Las rutas protegidas devuelven `401 Unauthorized` con el mensaje
 Cookie: connect.sid=<sid>
 ```
 
-## Módulos disponibles
+## Módulos documentados
 
 | Módulo | Ruta base | Descripción |
 | --- | --- | --- |
 | [Usuarios y autenticación](./usuarios.md) | `/api/auth` | Registro, inicio de sesión, perfil y sesión activa |
-| [Gamificación](./gamificacion.md) | `/api/gamificacion` | Mundos, sesiones, progreso, jefe final y comentarios |
+| [Mundos](./mundos.md) | `/api/mundos` | CRUD de mundos y consulta de progreso por mundo |
+| [Sesiones](./sesiones.md) | `/api/sesiones` | CRUD de sesiones, contenido, progreso y XP |
+| [Comentarios](./comentarios.md) | `/api/comentarios` | Consulta y CRUD de comentarios por sesión |
+| [Jefes finales](./jefes.md) | `/api/jefes` | CRUD de retos, arena final y registro de victoria |
+| [Gamificación (niveles y gemas)](./gamificacion.md) | — | Cálculo de niveles, XP por sesión/jefe y sistema de gemas |
+
+Las rutas antiguas bajo `/api/gamificacion` se mantienen temporalmente como
+alias de compatibilidad. Para integraciones nuevas, usar las rutas indicadas
+en la documentación de cada módulo.
 
 ## Convenciones de respuestas HTTP
 
