@@ -1,7 +1,8 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import EstadisticasJugador from '../../interfaces/user.interface';
+import { AudioService } from '../../services/audioService';
 
 @Component({
   imports: [CommonModule, RouterLink],
@@ -19,9 +20,11 @@ export class HeaderComponent {
     xpSiguienteNivel: 500,
   });
 
+  private readonly audioService = inject(AudioService);
+
   // Estado local de la interfaz
   menuMovilAbierto = signal(false);
-  estaSilenciado = signal(false);
+  estaSilenciado = this.audioService.silenciado;
   esTemaOscuro = signal(true);
 
   // Eventos hacia el componente padre
@@ -48,7 +51,7 @@ export class HeaderComponent {
   }
 
   alternarSonido(): void {
-    this.estaSilenciado.update((silenciado) => !silenciado);
+    this.audioService.alternarSilencio();
     this.cambiarSonido.emit(this.estaSilenciado());
   }
 
