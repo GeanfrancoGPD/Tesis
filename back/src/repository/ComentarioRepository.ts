@@ -1,10 +1,10 @@
-import DB from "../components/DBComponent";
+import DB from "../components/DBComponent.js";
 import {
   ActualizarComentarioInput,
   ComentarioCreadoDTO,
   ComentarioSesionDTO,
   CrearComentarioInput,
-} from "../interfaces/comentario.interface";
+} from "../interfaces/comentario.interface.js";
 
 class ComentarioRepository {
   constructor(private readonly db = DB) {}

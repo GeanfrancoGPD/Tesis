@@ -1,10 +1,10 @@
-import DB from "../components/DBComponent";
+import DB from "../components/DBComponent.js";
 import {
   ActualizarJefeFinalDTO,
   CrearJefeFinalDTO,
   JefeFinalReto,
   JefeFinalRetoConMundo,
-} from "../interfaces/jefe.interface";
+} from "../interfaces/jefe.interface.js";
 
 class JefeRepository {
   constructor(private readonly db = DB) {}
@@ -25,7 +25,9 @@ class JefeRepository {
     return result?.[0];
   }
 
-  async crearJefe(datos: CrearJefeFinalDTO): Promise<JefeFinalReto | undefined> {
+  async crearJefe(
+    datos: CrearJefeFinalDTO,
+  ): Promise<JefeFinalReto | undefined> {
     const result = await this.db.excecuteNameQuery<JefeFinalReto>(
       "crearJefeFinal",
       datos,

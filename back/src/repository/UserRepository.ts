@@ -1,4 +1,4 @@
-import DB from "../components/DBComponent";
+import DB from "../components/DBComponent.js";
 import {
   Usuario,
   CrearUsuarioDTO,
@@ -6,7 +6,7 @@ import {
   ActualizarProgresoGamificacionDTO,
   ObtenerUsuarioDTO,
   ProgresoGamificacionUsuarioDTO,
-} from "../interfaces/usuario.interface";
+} from "../interfaces/usuario.interface.js";
 
 class UserRepository {
   constructor(private readonly db = DB) {}

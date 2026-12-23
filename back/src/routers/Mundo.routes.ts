@@ -1,6 +1,6 @@
 import { Router } from "express";
-import MundoController from "../controllers/MundoController";
-import { authMiddleware } from "../middlewares/AuthMiddleware";
+import MundoController from "../controllers/MundoController.js";
+import { authMiddleware } from "../middlewares/AuthMiddleware.js";
 
 const router = Router();
 

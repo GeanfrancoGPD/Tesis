@@ -1,6 +1,6 @@
 import { Router } from "express";
-import JefeController from "../controllers/JefeController";
-import { authMiddleware } from "../middlewares/AuthMiddleware";
+import JefeController from "../controllers/JefeController.js";
+import { authMiddleware } from "../middlewares/AuthMiddleware.js";
 
 const router = Router();
 

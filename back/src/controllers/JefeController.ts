@@ -1,8 +1,8 @@
 import { Request, Response } from "express";
-import JefeRepository from "../repository/JefeRepository";
-import MundoRepository from "../repository/MundoRepository";
-import UserRepository from "../repository/UserRepository";
-import Validator from "../utils/validator/validatorJefes";
+import JefeRepository from "../repository/JefeRepository.js";
+import MundoRepository from "../repository/MundoRepository.js";
+import UserRepository from "../repository/UserRepository.js";
+import Validator from "../utils/validator/validatorJefes.js";
 
 type JefeRepositoryContract = Pick<
   typeof JefeRepository,
@@ -208,8 +208,7 @@ export class JefeController {
     }
 
     try {
-      const mundos =
-        await this.mundoRepository.getMundosConProgreso(usuarioId);
+      const mundos = await this.mundoRepository.getMundosConProgreso(usuarioId);
       const todasLasGemas =
         mundos.length > 0 && mundos.every((mundo) => mundo.gema_desbloqueada);
       if (!todasLasGemas) {

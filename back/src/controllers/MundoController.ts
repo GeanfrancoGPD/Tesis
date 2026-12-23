@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import MundoRepository from "../repository/MundoRepository";
-import Validator from "../utils/validator/validatorMundos";
+import MundoRepository from "../repository/MundoRepository.js";
+import Validator from "../utils/validator/validatorMundos.js";
 
 export class MundoController {
   constructor(

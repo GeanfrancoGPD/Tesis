@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
-import SesionRepository from "../repository/SesionRepository";
-import UserRepository from "../repository/UserRepository";
-import Validator from "../utils/validator/validatorSesiones";
+import SesionRepository from "../repository/SesionRepository.js";
+import UserRepository from "../repository/UserRepository.js";
+import Validator from "../utils/validator/validatorSesiones.js";
 
 type SesionRepositoryContract = Pick<
   typeof SesionRepository,

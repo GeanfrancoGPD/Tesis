@@ -1,4 +1,4 @@
-import DB from "../components/DBComponent";
+import DB from "../components/DBComponent.js";
 import {
   ActualizarSesionDTO,
   CompletarSesionInput,
@@ -7,7 +7,7 @@ import {
   Sesion,
   SesionDetalleDTO,
   SesionResumenDTO,
-} from "../interfaces/sesion.interface";
+} from "../interfaces/sesion.interface.js";
 
 class SesionRepository {
   constructor(private readonly db = DB) {}
@@ -100,7 +100,10 @@ class SesionRepository {
   }
 
   async crearSesion(datos: CrearSesionDTO): Promise<Sesion | undefined> {
-    const result = await this.db.excecuteNameQuery<Sesion>("crearSesion", datos);
+    const result = await this.db.excecuteNameQuery<Sesion>(
+      "crearSesion",
+      datos,
+    );
     return result?.[0];
   }
 

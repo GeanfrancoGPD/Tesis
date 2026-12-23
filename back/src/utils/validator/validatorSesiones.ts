@@ -1,6 +1,9 @@
 import zod from "zod";
 
-const valorSimuladorSchema = zod.union([zod.string(), zod.number()]);
+const valorSimuladorSchema: zod.ZodType<string | number> = zod.union([
+  zod.string(),
+  zod.number(),
+]);
 
 const simuladorSchema = zod.object({
   tipo: zod.string(),

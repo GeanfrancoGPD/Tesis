@@ -1,6 +1,6 @@
 import { Router } from "express";
-import ComentarioController from "../controllers/ComentarioController";
-import { authMiddleware } from "../middlewares/AuthMiddleware";
+import ComentarioController from "../controllers/ComentarioController.js";
+import { authMiddleware } from "../middlewares/AuthMiddleware.js";
 
 const router = Router();
 

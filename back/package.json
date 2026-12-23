@@ -6,7 +6,7 @@
   "packageManager": "pnpm@12.18.0",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "test": "tsx --test src/test/*.test.mjs"
   },

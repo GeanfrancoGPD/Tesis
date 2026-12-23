@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import ComentarioRepository from "../repository/ComentarioRepository";
-import Validator from "../utils/validator/validatorComentarios";
+import ComentarioRepository from "../repository/ComentarioRepository.js";
+import Validator from "../utils/validator/validatorComentarios.js";
 
 type ComentarioRepositoryContract = Pick<
   typeof ComentarioRepository,
@@ -14,8 +14,7 @@ type ComentarioRepositoryContract = Pick<
 
 export class ComentarioController {
   constructor(
-    private readonly repository: ComentarioRepositoryContract =
-      ComentarioRepository,
+    private readonly repository: ComentarioRepositoryContract = ComentarioRepository,
     private readonly validator = Validator,
   ) {}
 

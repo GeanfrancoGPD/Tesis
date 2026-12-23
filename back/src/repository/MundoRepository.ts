@@ -1,10 +1,10 @@
-import DB from "../components/DBComponent";
+import DB from "../components/DBComponent.js";
 import {
   ActualizarMundoDTO,
   CrearMundoDTO,
   Mundo,
   MundoConProgresoDTO,
-} from "../interfaces/mundo.interface";
+} from "../interfaces/mundo.interface.js";
 
 class MundoRepository {
   constructor(private readonly db = DB) {}
@@ -36,9 +36,7 @@ class MundoRepository {
     return result?.[0];
   }
 
-  async actualizarMundo(
-    datos: ActualizarMundoDTO,
-  ): Promise<Mundo | undefined> {
+  async actualizarMundo(datos: ActualizarMundoDTO): Promise<Mundo | undefined> {
     const result = await this.db.excecuteNameQuery<Mundo>(
       "actualizarMundo",
       datos,
