@@ -119,7 +119,22 @@
   align-items: center;
   justify-content: center;
   padding-top: 0.65rem;
+  border: none;
+  background: transparent;
   text-align: center;
+  text-decoration: none;
+  cursor: default;
+  transition: transform 0.2s ease;
+}
+
+button.final-node.is-available,
+a.final-node.is-available {
+  cursor: pointer;
+}
+
+button.final-node.is-available:hover,
+a.final-node.is-available:hover {
+  transform: scale(1.06);
 }
 
 .final-tag {

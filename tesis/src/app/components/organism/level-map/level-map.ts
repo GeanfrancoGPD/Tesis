@@ -26,7 +26,10 @@ export class LevelMap {
     () => this.mapa().niveles.filter((nivel) => nivel.estado === 'completado').length,
   );
   readonly segmentosCamino = computed<SegmentoCamino[]>(() => {
-    const { niveles, jefeFinalDisponible } = this.mapa();
+    const { niveles, guardian, jefeFinalDisponible } = this.mapa();
+    const destinoFinalDesbloqueado = guardian
+      ? guardian.estado !== 'bloqueado'
+      : jefeFinalDisponible;
 
     return niveles.map((nivel, indice) => {
       const siguiente = niveles[indice + 1];
@@ -37,7 +40,7 @@ export class LevelMap {
       const desplazamientoX = xFinal - xInicio;
       const estado: SegmentoCamino['estado'] =
         nivel.estado === 'bloqueado' ||
-        (siguiente ? siguiente.estado === 'bloqueado' : !jefeFinalDisponible)
+        (siguiente ? siguiente.estado === 'bloqueado' : !destinoFinalDesbloqueado)
           ? 'bloqueado'
           : nivel.estado === 'actual' || siguiente?.estado === 'actual' || !siguiente
             ? 'actual'

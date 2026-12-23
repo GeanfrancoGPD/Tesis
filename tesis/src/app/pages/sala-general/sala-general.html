@@ -29,6 +29,27 @@
         />
       }
     </section>
+
+    <section class="boss-banner" [class.is-unlocked]="jefeFinalDesbloqueado()">
+      <div class="boss-banner-info">
+        <span class="boss-kicker">♛ DESAFÍO FINAL</span>
+        <h2>El Bug Supremo</h2>
+        <p>
+          Gemas reunidas: <strong>{{ gemasDesbloqueadas() }} / {{ totalGemas() }}</strong>
+          @if (jefeFinalDesbloqueado()) {
+            · ¡Todas las gemas desbloqueadas! Ya puedes enfrentar al jefe final.
+          } @else {
+            · Completa el guardián de cada mundo para desbloquear la batalla final.
+          }
+        </p>
+      </div>
+
+      @if (jefeFinalDesbloqueado()) {
+        <a routerLink="/jefe-final" class="boss-enter-btn">⚡ Enfrentar Jefe Final</a>
+      } @else {
+        <span class="boss-locked-pill">🔒 Bloqueado</span>
+      }
+    </section>
   }
 
   <p class="room-hint">

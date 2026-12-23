@@ -69,20 +69,55 @@
           />
         }
 
-        <div class="final-node" [class.is-available]="mapa().jefeFinalDisponible">
-          <span class="final-tag"><span aria-hidden="true">♛</span> FINAL</span>
-          <div class="final-circle">
-            <span>JEFE</span>
-            <strong>FINAL</strong>
+        @if (mapa().guardian; as guardian) {
+          @if (guardian.estado !== 'bloqueado') {
+            <a
+              class="final-node is-available"
+              routerLink="/jefe-final"
+              [queryParams]="{ mundoId: mapa().mundoId, sesionId: guardian.id }"
+            >
+              <span class="final-tag"><span aria-hidden="true">♛</span> FINAL</span>
+              <div class="final-circle">
+                <span>JEFE</span>
+                <strong>FINAL</strong>
+              </div>
+              <p>
+                {{
+                  guardian.estado === 'completado'
+                    ? guardian.nombre + ' · ★ ' + (guardian.nota ?? 100) + '/100'
+                    : guardian.nombre
+                }}
+              </p>
+            </a>
+          } @else {
+            <div class="final-node">
+              <span class="final-tag"><span aria-hidden="true">♛</span> FINAL</span>
+              <div class="final-circle">
+                <span>JEFE</span>
+                <strong>FINAL</strong>
+              </div>
+              <p>Completa los {{ mapa().niveles.length }} niveles</p>
+            </div>
+          }
+        } @else if (mapa().jefeFinalDisponible) {
+          <a class="final-node is-available" routerLink="/jefe-final">
+            <span class="final-tag"><span aria-hidden="true">♛</span> FINAL</span>
+            <div class="final-circle">
+              <span>JEFE</span>
+              <strong>FINAL</strong>
+            </div>
+            <p>Desafío final desbloqueado</p>
+          </a>
+        } @else {
+          <div class="final-node">
+            <span class="final-tag"><span aria-hidden="true">♛</span> FINAL</span>
+            <div class="final-circle">
+              <span>JEFE</span>
+              <strong>FINAL</strong>
+            </div>
+            <p>Completa los {{ mapa().niveles.length }} niveles</p>
           </div>
-          <p>
-            {{
-              mapa().jefeFinalDisponible
-                ? 'Desafío final desbloqueado'
-                : 'Completa los ' + mapa().niveles.length + ' niveles'
-            }}
-          </p>
-        </div>
+        }
       </div>
     </section>
   } @else {

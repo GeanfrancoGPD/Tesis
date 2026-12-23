@@ -18,6 +18,7 @@ export interface NivelVista {
   id: string;
   numero: number;
   nombre: string;
+  tipoSesion: 'normal' | 'guardian';
   descripcion: string;
   nota: number | null;
   xpRecompensa: number;
@@ -32,5 +33,6 @@ export interface MapaNiveles {
   mundoNombre: string;
   descripcion: string;
   niveles: NivelVista[];
+  guardian: NivelVista | null;
   jefeFinalDisponible: boolean;
 }

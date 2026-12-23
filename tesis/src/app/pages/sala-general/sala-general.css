@@ -104,3 +104,66 @@
     align-items: flex-start;
   }
 }
+
+.boss-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--borde-interactivo);
+  border-radius: 1rem;
+  background: var(--bg-superficie);
+}
+
+.boss-banner.is-unlocked {
+  border-color: #ef4444;
+  box-shadow: 0 0 24px rgb(239 68 68 / 20%);
+}
+
+.boss-kicker {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  color: var(--color-nivel);
+  font-family: var(--font-pixel);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.boss-banner-info h2 {
+  margin: 0;
+  color: var(--texto-principal);
+  font-family: var(--font-pixel);
+  font-size: 1.35rem;
+}
+
+.boss-banner-info p {
+  margin: 0.35rem 0 0;
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+}
+
+.boss-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.7rem;
+  background: linear-gradient(90deg, #facc15, #22c55e);
+  color: #051b0d;
+  font-family: var(--font-pixel);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.boss-locked-pill {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--borde-sutil);
+  border-radius: 999px;
+  color: var(--texto-tenue);
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+}

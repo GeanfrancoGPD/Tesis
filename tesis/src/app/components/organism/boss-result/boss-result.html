@@ -1,0 +1,46 @@
+<section class="result-card" [class.is-victory]="victoria()" role="status">
+  <div class="result-badge">
+    {{ victoria() ? '🏆 VICTORIA DEFINITIVA' : '💔 ARTUR CAYÓ EN COMBATE' }}
+  </div>
+
+  <h2>
+    {{
+      victoria()
+        ? '¡El Bug Supremo ha sido derrotado!'
+        : 'El Bug Supremo bloqueó tu energía'
+    }}
+  </h2>
+
+  <p class="result-message">
+    @if (victoria()) {
+      {{
+        respuestaVictoria()?.message ||
+          '¡Has derrotado al Bug Supremo y dominado los fundamentos!'
+      }}
+    } @else {
+      Te quedaste sin corazones, pero puedes reintentar la batalla con el código restaurado.
+    }
+  </p>
+
+  @if (victoria() && respuestaVictoria(); as res) {
+    <div class="victory-stats">
+      <div class="stat-pill">
+        <span>Nivel actual</span>
+        <strong>{{ res.nivel_actual }}</strong>
+      </div>
+      <div class="stat-pill">
+        <span>XP total</span>
+        <strong>{{ res.xp_total }} XP</strong>
+      </div>
+    </div>
+  }
+
+  <div class="result-actions">
+    @if (!victoria()) {
+      <button type="button" class="btn-retry" (click)="reintentar.emit()">
+        Reintentar Batalla
+      </button>
+    }
+    <a routerLink="/sala-general" class="btn-home">Volver a Sala General</a>
+  </div>
+</section>

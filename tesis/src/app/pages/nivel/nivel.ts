@@ -17,6 +17,7 @@ import {
 import { NivelesService } from '../../services/nivelesService';
 import { TemaService } from '../../services/themeService';
 import { UsuarioService } from '../../services/usuarioService';
+import { AudioService } from '../../services/audioService';
 
 type FaseNivel = 'exploracion' | 'mini-test' | 'feedback';
 
@@ -42,9 +43,11 @@ export class Nivel {
   private readonly router = inject(Router);
   private readonly nivelesService = inject(NivelesService);
   private readonly temaService = inject(TemaService);
+  private readonly audioService = inject(AudioService);
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
+    this.audioService.reproducirMusica('general');
     this.route.paramMap
       .pipe(
         switchMap((params) => {
@@ -81,10 +84,15 @@ export class Nivel {
           return;
         }
 
-        const errorContenido = this.validarContenido(
-          detalle.contenido_teorico,
-          detalle.cuestionario_json,
-        );
+        if (detalle.tipo_sesion === 'guardian') {
+          this.router.navigate(['/jefe-final'], {
+            queryParams: { mundoId: detalle.mundo_id, sesionId: detalle.id },
+            replaceUrl: true,
+          });
+          return;
+        }
+
+        const errorContenido = this.validarContenido(detalle);
         if (errorContenido) {
           this.error.set(errorContenido);
           this.cargando.set(false);
@@ -92,6 +100,9 @@ export class Nivel {
         }
 
         this.sesion.set(detalle);
+        if (!this.tieneExploracion(detalle)) {
+          this.fase.set('mini-test');
+        }
         this.cargando.set(false);
       });
   }
@@ -134,6 +145,11 @@ export class Nivel {
           this.respuestaBackend.set(respuesta);
           this.fase.set('feedback');
           this.enviando.set(false);
+          if (respuesta.aprobado) {
+            this.audioService.reproducirVictoria();
+          } else {
+            this.audioService.reproducirError();
+          }
         },
         error: () => {
           this.error.set(
@@ -175,15 +191,12 @@ export class Nivel {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (detalle) => {
-          const errorContenido = this.validarContenido(
-            detalle.contenido_teorico,
-            detalle.cuestionario_json,
-          );
+          const errorContenido = this.validarContenido(detalle);
           if (errorContenido) {
             this.error.set(errorContenido);
           } else {
             this.sesion.set(detalle);
-            this.fase.set('exploracion');
+            this.fase.set(this.tieneExploracion(detalle) ? 'exploracion' : 'mini-test');
           }
           this.cargando.set(false);
         },
@@ -194,42 +207,52 @@ export class Nivel {
       });
   }
 
-  private validarContenido(
-    contenido: ContenidoTeorico,
-    cuestionario: CuestionarioJson,
-  ): string | null {
-    if (!contenido || !Array.isArray(contenido.tarjetas)) {
+  tieneExploracion(detalle: SesionDetalle | null = this.sesion()): boolean {
+    return Array.isArray(detalle?.contenido_teorico?.tarjetas) &&
+      detalle.contenido_teorico.tarjetas.length > 0;
+  }
+
+  private validarContenido(detalle: SesionDetalle): string | null {
+    const contenido = detalle.contenido_teorico;
+    const cuestionario = detalle.cuestionario_json;
+    const esGuardianSinTarjetas =
+      detalle.tipo_sesion === 'guardian' &&
+      (!contenido || !Array.isArray(contenido.tarjetas) || contenido.tarjetas.length === 0);
+
+    if (!esGuardianSinTarjetas && (!contenido || !Array.isArray(contenido.tarjetas))) {
       return 'El contenido teórico de este nivel no tiene un formato válido.';
     }
     if (!cuestionario || !Array.isArray(cuestionario.preguntas)) {
       return 'El cuestionario de este nivel no tiene un formato válido.';
     }
 
-    const tarjetas = [...contenido.tarjetas].sort((a, b) => a.orden - b.orden);
-    const badges = new Set(tarjetas.map((tarjeta) => tarjeta.badge));
-    if (
-      tarjetas.length !== 3 ||
-      !badges.has('TEORÍA') ||
-      !badges.has('SINTAXIS') ||
-      !badges.has('SIMULADOR') ||
-      tarjetas.some((tarjeta, indice) => tarjeta.orden !== indice + 1)
-    ) {
-      return 'El contenido del nivel debe incluir una tarjeta de teoría, un ejemplo y un simulador.';
-    }
-    const tarjetaConcepto = tarjetas.find((tarjeta) => tarjeta.badge === 'TEORÍA');
-    const tarjetaEjemplo = tarjetas.find((tarjeta) => tarjeta.badge === 'SINTAXIS');
-    const configuracionSimulador = tarjetas.find(
-      (tarjeta) => tarjeta.badge === 'SIMULADOR',
-    )?.simulador;
-    if (!tarjetaConcepto?.analogia || !tarjetaEjemplo?.codigo) {
-      return 'El contenido teórico debe incluir una analogía y un ejemplo de código.';
-    }
-    if (
-      !configuracionSimulador ||
-      !Array.isArray(configuracionSimulador.valores_prueba) ||
-      configuracionSimulador.valores_prueba.length === 0
-    ) {
-      return 'La tarjeta de simulación debe tener una configuración y acciones de memoria.';
+    if (!esGuardianSinTarjetas) {
+      const tarjetas = [...contenido.tarjetas].sort((a, b) => a.orden - b.orden);
+      const badges = new Set(tarjetas.map((tarjeta) => tarjeta.badge));
+      if (
+        tarjetas.length !== 3 ||
+        !badges.has('TEORÍA') ||
+        !badges.has('SINTAXIS') ||
+        !badges.has('SIMULADOR') ||
+        tarjetas.some((tarjeta, indice) => tarjeta.orden !== indice + 1)
+      ) {
+        return 'El contenido del nivel debe incluir una tarjeta de teoría, un ejemplo y un simulador.';
+      }
+      const tarjetaConcepto = tarjetas.find((tarjeta) => tarjeta.badge === 'TEORÍA');
+      const tarjetaEjemplo = tarjetas.find((tarjeta) => tarjeta.badge === 'SINTAXIS');
+      const configuracionSimulador = tarjetas.find(
+        (tarjeta) => tarjeta.badge === 'SIMULADOR',
+      )?.simulador;
+      if (!tarjetaConcepto?.analogia || !tarjetaEjemplo?.codigo) {
+        return 'El contenido teórico debe incluir una analogía y un ejemplo de código.';
+      }
+      if (
+        !configuracionSimulador ||
+        !Array.isArray(configuracionSimulador.valores_prueba) ||
+        configuracionSimulador.valores_prueba.length === 0
+      ) {
+        return 'La tarjeta de simulación debe tener una configuración y acciones de memoria.';
+      }
     }
     if (
       cuestionario.preguntas.length === 0 ||

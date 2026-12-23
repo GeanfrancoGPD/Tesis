@@ -10,6 +10,7 @@ import { MundosService } from '../../services/mundosService';
 import { NivelesService } from '../../services/nivelesService';
 import { TemaService } from '../../services/themeService';
 import { UsuarioService } from '../../services/usuarioService';
+import { AudioService } from '../../services/audioService';
 
 @Component({
   imports: [Footer, HeaderComponent, LevelMap],
@@ -29,9 +30,11 @@ export class Niveles {
   private readonly mundosService = inject(MundosService);
   private readonly nivelesService = inject(NivelesService);
   private readonly temaService = inject(TemaService);
+  private readonly audioService = inject(AudioService);
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
+    this.audioService.reproducirMusica('general');
     this.route.paramMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       this.cargarMapa(params.get('mundoId') ?? '');
     });
@@ -73,25 +76,40 @@ export class Niveles {
             return;
           }
 
+          const sesionesNormales = sesiones.filter((sesion) => sesion.tipo_sesion !== 'guardian');
+          const sesionGuardian = sesiones.find((sesion) => sesion.tipo_sesion === 'guardian') ?? null;
+
           this.mapa.set({
             mundoId: mundo.id,
             mundoOrden: mundo.orden,
             mundoNombre: mundo.titulo,
             descripcion: mundo.descripcion,
-            niveles: sesiones.map((sesion) => ({
+            niveles: sesionesNormales.map((sesion) => ({
               id: sesion.id,
               numero: sesion.orden,
               nombre: sesion.titulo,
-              descripcion:
-                sesion.tipo_sesion === 'guardian'
-                  ? `Sesión guardián · ${sesion.xp_recompensa} XP de recompensa.`
-                  : `Sesión · ${sesion.xp_recompensa} XP de recompensa.`,
+              tipoSesion: sesion.tipo_sesion,
+              descripcion: `Sesión · ${sesion.xp_recompensa} XP de recompensa.`,
               nota: sesion.puntaje_obtenido,
               xpRecompensa: sesion.xp_recompensa,
               xpGanada: sesion.xp_ganada,
               intentos: sesion.intentos,
               estado: this.mapearEstado(sesion.estado),
             })),
+            guardian: sesionGuardian
+              ? {
+                  id: sesionGuardian.id,
+                  numero: sesionGuardian.orden,
+                  nombre: sesionGuardian.titulo,
+                  tipoSesion: sesionGuardian.tipo_sesion,
+                  descripcion: `Sesión guardián · ${sesionGuardian.xp_recompensa} XP de recompensa.`,
+                  nota: sesionGuardian.puntaje_obtenido,
+                  xpRecompensa: sesionGuardian.xp_recompensa,
+                  xpGanada: sesionGuardian.xp_ganada,
+                  intentos: sesionGuardian.intentos,
+                  estado: this.mapearEstado(sesionGuardian.estado),
+                }
+              : null,
             jefeFinalDisponible: resumen.jefe_final_desbloqueado,
           });
           this.cargando.set(false);

@@ -1,0 +1,75 @@
+<app-header
+  [estaAutenticado]="usuarioService.estaAutenticado()"
+  [estadisticas]="usuarioService.estadisticas()"
+  (cambiarTema)="alternarTema()"
+/>
+
+<div class="battle-ambient" aria-hidden="true">
+  <div class="glow glow-emerald"></div>
+  <div class="glow glow-red"></div>
+  <div class="glow glow-purple"></div>
+</div>
+
+<main class="boss-page">
+  <div class="battle-bar">
+    <a [routerLink]="rutaRegreso()" class="surrender-link">
+      <span aria-hidden="true">←</span>
+      <span>Rendirse / Volver al mapa</span>
+    </a>
+
+    <div class="boss-pill">
+      <span class="ping-dot" aria-hidden="true"></span>
+      <span>DESAFÍO FINAL • INTEGRADOR</span>
+    </div>
+
+    @if (retoActual(); as reto) {
+      <div class="round-indicator">
+        <span class="round-count">RONDA {{ reto.ronda }} DE {{ retos().length }}:</span>
+        <span class="round-world">{{ reto.mundo_titulo }}</span>
+      </div>
+    }
+  </div>
+
+  @if (cargando()) {
+    <section class="boss-state" role="status">Cargando arena del Jefe Final...</section>
+  } @else if (errorCarga()) {
+    <section class="boss-state boss-error" role="alert">
+      <p>{{ errorCarga() }}</p>
+      <div class="error-actions">
+        <button type="button" (click)="cargarArena()">Reintentar</button>
+        <a routerLink="/sala-general">← Volver a Sala General</a>
+      </div>
+    </section>
+  } @else if (retos().length === 0) {
+    <section class="boss-state">
+      <p>No hay retos configurados para el Jefe Final todavía.</p>
+      <a routerLink="/sala-general" class="back-btn">← Volver a Sala General</a>
+    </section>
+  } @else {
+    <app-boss-arena
+      [avatarHeroe]="usuarioService.estadisticas().urlAvatar || 'assets/sprites/artur-professor.png'"
+      [vidasHeroe]="vidasArtur()"
+      [maxVidasHeroe]="maxVidas"
+      [bossHp]="bossHp()"
+      [bossMaxHp]="bossMaxHp"
+      [estadoTurno]="estadoTurno()"
+    />
+
+    @if (estadoCombate() === 'combate' && retoActual(); as reto) {
+      <app-boss-console
+        [reto]="reto"
+        [procesando]="procesando()"
+        [feedback]="feedbackRonda()"
+        (atacar)="procesarAtaque($event)"
+      />
+    } @else {
+      <app-boss-result
+        [victoria]="estadoCombate() === 'victoria'"
+        [respuestaVictoria]="respuestaVictoria()"
+        (reintentar)="reintentarBatalla()"
+      />
+    }
+  }
+</main>
+
+<app-footer />

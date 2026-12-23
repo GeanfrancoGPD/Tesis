@@ -1,0 +1,84 @@
+<section class="arena-card" aria-label="Arena de combate">
+  <div class="arena-grid" aria-hidden="true"></div>
+  <div class="particle particle-red" aria-hidden="true"></div>
+  <div class="particle particle-purple" aria-hidden="true"></div>
+  <div class="particle particle-emerald" aria-hidden="true"></div>
+
+  <div class="arena-fighters">
+    <!-- Héroe: Artur -->
+    <div class="fighter fighter-hero" [class.is-hit]="estadoTurno() === 'error'">
+      <div class="fighter-header">
+        <span class="hero-name">ARTUR (TÚ)</span>
+        <div class="hearts-row" [attr.aria-label]="vidasHeroe() + ' de ' + maxVidasHeroe() + ' vidas'">
+          @for (lleno of corazones(); track $index) {
+            <span class="heart" [class.is-full]="lleno" aria-hidden="true">
+              {{ lleno ? '♥' : '♡' }}
+            </span>
+          }
+          <span class="hp-label">{{ vidasHeroe() }}/{{ maxVidasHeroe() }} HP</span>
+        </div>
+      </div>
+
+      <div class="avatar-wrap">
+        @if (estadoTurno() === 'error') {
+          <span class="floating-dmg hero-dmg" aria-hidden="true">-1 ♥</span>
+        }
+        <div class="avatar-frame hero-frame">
+          <img [src]="avatarHeroe()" alt="Artur el Gusano Mago" class="avatar-img" />
+          <span class="status-badge hero-badge">{{ estadoHeroeTexto() }}</span>
+        </div>
+        <div class="pedestal hero-pedestal" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- Indicador central VS -->
+    <div class="clash-center">
+      <div class="vs-circle" aria-hidden="true">VS</div>
+      <span class="clash-phase">{{ faseCentroTexto() }}</span>
+    </div>
+
+    <!-- Jefe: El Bug Supremo -->
+    <div class="fighter fighter-boss" [class.is-damaged]="estadoTurno() === 'acierto'">
+      <div class="fighter-header boss-header">
+        <div class="boss-title-row">
+          <span class="boss-name">EL BUG SUPREMO</span>
+          <span class="boss-tag">JEFE</span>
+        </div>
+
+        <div class="boss-hp-block">
+          <div class="boss-hp-meta">
+            <span class="boss-glitch">⚠ Glitch Activo</span>
+            <span class="boss-hp-numbers">
+              HP: {{ bossHp() }} / {{ bossMaxHp() }} ({{ porcentajeBossHp() }}%)
+            </span>
+          </div>
+          <div class="boss-hp-track" role="progressbar" [attr.aria-valuenow]="bossHp()" aria-valuemin="0" [attr.aria-valuemax]="bossMaxHp()">
+            <div class="boss-hp-fill" [style.width.%]="porcentajeBossHp()"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="avatar-wrap">
+        @if (estadoTurno() === 'acierto') {
+          <span class="floating-dmg boss-dmg" aria-hidden="true">⚡ ¡CRÍTICO!</span>
+        }
+        <div class="avatar-frame boss-frame">
+          <svg viewBox="0 0 64 64" class="boss-svg" aria-label="El Bug Supremo">
+            <rect width="64" height="64" rx="10" fill="#140912" />
+            <path d="M16 20 L8 10 M48 20 L56 10" stroke="#ef4444" stroke-width="3" stroke-linecap="round" />
+            <path d="M14 34 L4 30 M14 42 L4 46 M50 34 L60 30 M50 42 L60 46" stroke="#a855f7" stroke-width="3" stroke-linecap="round" />
+            <ellipse cx="32" cy="36" rx="18" ry="19" fill="#7f1d1d" stroke="#ef4444" stroke-width="2.5" />
+            <path d="M20 26 Q32 18 44 26" fill="none" stroke="#f87171" stroke-width="2" />
+            <rect x="21" y="29" width="7" height="6" rx="1.5" fill="#facc15" />
+            <rect x="36" y="29" width="7" height="6" rx="1.5" fill="#facc15" />
+            <rect x="23" y="31" width="3" height="3" fill="#090c10" />
+            <rect x="38" y="31" width="3" height="3" fill="#090c10" />
+            <path d="M23 44 L27 41 L32 45 L37 41 L41 44" fill="none" stroke="#fecaca" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="status-badge boss-badge">{{ estadoBossTexto() }}</span>
+        </div>
+        <div class="pedestal boss-pedestal" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>

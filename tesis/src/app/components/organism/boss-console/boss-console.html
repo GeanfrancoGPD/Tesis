@@ -1,0 +1,101 @@
+<section class="console-card" aria-label="Consola de ataque">
+  <div class="mission-header">
+    <span class="mission-icon" aria-hidden="true">⌘</span>
+    <div>
+      <p class="mission-world">{{ reto().mundo_titulo }}</p>
+      <h2>{{ reto().enunciado_mision }}</h2>
+    </div>
+  </div>
+
+  <!-- Terminal de código con slots dinámicos -->
+  <div class="code-terminal">
+    <div class="terminal-topbar">
+      <div class="terminal-dots" aria-hidden="true">
+        <span class="dot dot-red"></span>
+        <span class="dot dot-yellow"></span>
+        <span class="dot dot-green"></span>
+        <span class="terminal-filename">conjuro_antivirus.ts</span>
+      </div>
+      <span class="terminal-target">Objetivo: Ataque Crítico x2</span>
+    </div>
+
+    <div class="terminal-body">
+      @for (linea of lineasCodigo(); track linea.numero) {
+        <div class="code-line">
+          <span class="line-num" aria-hidden="true">{{ linea.numero }}</span>
+          <span class="line-tokens">
+            @for (token of linea.tokens; track $index) {
+              @if (token.tipo === 'texto') {
+                <span class="code-text">{{ token.valor }}</span>
+              } @else {
+                <button
+                  type="button"
+                  class="code-slot"
+                  [class.is-filled]="!!selecciones()[token.valor]"
+                  [title]="selecciones()[token.valor] ? 'Click para vaciar' : 'Slot vacío'"
+                  (click)="limpiarSlot(token.valor)"
+                >
+                  {{ selecciones()[token.valor] || '[ ' + token.valor + ' VACÍO ]' }}
+                </button>
+              }
+            }
+          </span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Fichas disponibles -->
+  <div class="chips-section">
+    <span class="chips-label">
+      Bloques de código disponibles (haz clic para insertar en los slots vacíos):
+    </span>
+    <div class="chips-grid">
+      @for (ficha of reto().bloques_opciones.fichas; track ficha) {
+        <button
+          type="button"
+          class="code-chip"
+          [disabled]="procesando()"
+          (click)="insertarFicha(ficha)"
+        >
+          {{ ficha }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (mostrarPista()) {
+    <aside class="artur-hint" role="note">
+      <strong>💡 Pista de Artur:</strong>
+      <span>{{ reto().pista_artur }}</span>
+    </aside>
+  }
+
+  @if (feedback(); as estadoFeedback) {
+    <p
+      class="turn-feedback"
+      [class.is-success]="estadoFeedback.tipo === 'acierto'"
+      [class.is-error]="estadoFeedback.tipo === 'error'"
+      role="status"
+    >
+      {{ estadoFeedback.mensaje }}
+    </p>
+  }
+
+  <footer class="console-footer">
+    <button type="button" class="btn-hint" (click)="alternarPista()">
+      <span aria-hidden="true">💡</span>
+      <span>{{ mostrarPista() ? 'Ocultar pista' : 'Pista de Artur' }}</span>
+    </button>
+
+    <button
+      type="button"
+      class="btn-attack"
+      [disabled]="!todosCompletos() || procesando()"
+      (click)="compilarYAtacar()"
+    >
+      <span aria-hidden="true">⚡</span>
+      <span>{{ procesando() ? 'ATACANDO...' : 'COMPILAR Y ATACAR' }}</span>
+    </button>
+  </footer>
+</section>

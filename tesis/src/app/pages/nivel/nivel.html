@@ -8,6 +8,11 @@
   @if (cargando()) {
     <section class="lesson-state" role="status">Cargando el contenido del nivel...</section>
   } @else if (error() && !sesion()) {
+    <a class="back-link" routerLink="/sala-general">
+      <span aria-hidden="true">←</span>
+      Volver a la ruta de niveles
+    </a>
+
     <section class="lesson-state lesson-error" role="alert">
       <p>{{ error() }}</p>
       <button type="button" (click)="cargarDeNuevo()">Reintentar</button>
@@ -30,23 +35,27 @@
       <p class="submit-error" role="alert">{{ error() }}</p>
     }
 
-    <app-fase-exploracion
-      [class.phase-hidden]="fase() !== 'exploracion'"
-      [contenido]="detalle.contenido_teorico"
-      (avanzar)="verMiniTest()"
-    />
+    @if (tieneExploracion(detalle)) {
+      <app-fase-exploracion
+        [class.phase-hidden]="fase() !== 'exploracion'"
+        [contenido]="detalle.contenido_teorico"
+        (avanzar)="verMiniTest()"
+      />
+    }
 
     <div class="quiz-phase" [class.phase-hidden]="fase() !== 'mini-test'">
-      <button
-        type="button"
-        class="view-cards"
-        [disabled]="enviando()"
-        (click)="verTarjetas()"
-      >
-        <span aria-hidden="true">✓</span>
-        Fase 1: Exploración conceptual
-        <span class="view-cards-action"> (Ver tarjetas)</span>
-      </button>
+      @if (tieneExploracion(detalle)) {
+        <button
+          type="button"
+          class="view-cards"
+          [disabled]="enviando()"
+          (click)="verTarjetas()"
+        >
+          <span aria-hidden="true">✓</span>
+          Fase 1: Exploración conceptual
+          <span class="view-cards-action"> (Ver tarjetas)</span>
+        </button>
+      }
 
       <app-mini-test
         [cuestionario]="detalle.cuestionario_json"
