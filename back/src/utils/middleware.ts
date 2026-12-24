@@ -93,6 +93,7 @@ const allowedOrigins = [
   "http://127.0.0.1:4200",
   "https://localhost",
   "capacitor://localhost",
+  "https://tesisback-two.vercel.app",
 ];
 
 // Si tienes un dominio de producción en .env, se añade a la lista
