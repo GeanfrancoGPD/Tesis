@@ -1,7 +1,6 @@
 import pg from "pg";
 import fs from "fs";
 import dotenv from "dotenv";
-import path from "path";
 
 dotenv.config();
 
@@ -85,7 +84,7 @@ class DB {
 
   async loadQueries(): Promise<void> {
     try {
-      const queryFilePath = path.resolve(process.cwd(), "src/data/query.json");
+      const queryFilePath = new URL("../data/query.json", import.meta.url);
       const data = fs.readFileSync(queryFilePath, "utf8");
       this.queries = JSON.parse(data) as QueriesMap;
     } catch (error) {
