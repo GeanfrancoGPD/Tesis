@@ -182,6 +182,7 @@
 
 /* Controles derecha */
 .player-controls {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -237,6 +238,46 @@
   border-radius: 50%;
   background-color: var(--color-primario);
   border: 2px solid var(--bg-header);
+}
+
+.avatar-menu {
+  position: absolute;
+  top: calc(100% + 0.65rem);
+  right: 0;
+  z-index: 1;
+  min-width: 190px;
+  padding: 0.45rem;
+  border: 1px solid var(--borde-interactivo);
+  border-radius: 10px;
+  background-color: var(--bg-superficie);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+}
+
+.logout-button {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--texto-principal);
+  text-align: left;
+  cursor: pointer;
+}
+
+.logout-button:hover:not(:disabled) {
+  background-color: var(--bg-superficie-hover);
+}
+
+.logout-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.logout-error {
+  margin: 0;
+  padding: 0.5rem 0.65rem;
+  color: var(--texto-principal);
+  font-size: 0.8rem;
 }
 
 /* --- RESPONSIVE --- */

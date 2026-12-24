@@ -1,8 +1,10 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, DestroyRef, inject, input, output, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import EstadisticasJugador from '../../interfaces/user.interface';
 import { AudioService } from '../../services/audioService';
+import { UsuarioService } from '../../services/usuarioService';
 
 @Component({
   imports: [CommonModule, RouterLink],
@@ -21,16 +23,21 @@ export class HeaderComponent {
   });
 
   private readonly audioService = inject(AudioService);
+  private readonly usuarioService = inject(UsuarioService);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
   // Estado local de la interfaz
   menuMovilAbierto = signal(false);
+  menuPerfilAbierto = signal(false);
+  cerrandoSesion = signal(false);
+  errorCerrarSesion = signal<string | null>(null);
   estaSilenciado = this.audioService.silenciado;
   esTemaOscuro = signal(true);
 
   // Eventos hacia el componente padre
   cambiarTema = output<boolean>();
   cambiarSonido = output<boolean>();
-  abrirPerfil = output<void>();
 
   // Cálculos derivados para la barra de experiencia
   porcentajeXp = computed(() => {
@@ -48,6 +55,32 @@ export class HeaderComponent {
 
   alternarMenuMovil(): void {
     this.menuMovilAbierto.update((abierto) => !abierto);
+  }
+
+  alternarMenuPerfil(): void {
+    this.menuPerfilAbierto.update((abierto) => !abierto);
+    this.errorCerrarSesion.set(null);
+  }
+
+  cerrarSesion(): void {
+    if (this.cerrandoSesion()) return;
+
+    this.cerrandoSesion.set(true);
+    this.errorCerrarSesion.set(null);
+    this.usuarioService
+      .logout()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          this.menuPerfilAbierto.set(false);
+          this.cerrandoSesion.set(false);
+          void this.router.navigate(['/auth']);
+        },
+        error: () => {
+          this.cerrandoSesion.set(false);
+          this.errorCerrarSesion.set('No se pudo cerrar la sesión. Inténtalo de nuevo.');
+        },
+      });
   }
 
   alternarSonido(): void {

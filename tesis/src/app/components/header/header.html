@@ -70,14 +70,34 @@
         <button
           type="button"
           class="avatar-ring"
-          (click)="abrirPerfil.emit()"
-          title="Perfil de jugador"
+          (click)="alternarMenuPerfil()"
+          aria-label="Abrir menú de perfil"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="menuPerfilAbierto()"
+          aria-controls="avatar-menu"
         >
           @if (estadisticas().urlAvatar) {
             <img [src]="estadisticas().urlAvatar" alt="Avatar" />
           }
           <span class="status-dot"></span>
         </button>
+
+        @if (menuPerfilAbierto()) {
+          <div class="avatar-menu" id="avatar-menu" role="menu" aria-label="Menú de perfil">
+            @if (errorCerrarSesion(); as error) {
+              <p class="logout-error" role="alert">{{ error }}</p>
+            }
+            <button
+              type="button"
+              class="logout-button"
+              role="menuitem"
+              (click)="cerrarSesion()"
+              [disabled]="cerrandoSesion()"
+            >
+              {{ cerrandoSesion() ? 'Cerrando sesión...' : 'Cerrar sesión' }}
+            </button>
+          </div>
+        }
       </div>
     }
   </div>
