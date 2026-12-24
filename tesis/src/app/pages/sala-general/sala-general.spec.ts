@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { environment } from '../../../environments/environment';
 import { SalaGeneral } from './sala-general';
 
 describe('SalaGeneral', () => {
@@ -19,7 +20,7 @@ describe('SalaGeneral', () => {
     fixture = TestBed.createComponent(SalaGeneral);
     component = fixture.componentInstance;
     httpTesting
-      .expectOne('http://localhost:5000/api/gamificacion/mundos')
+      .expectOne(`${environment.API_URL}gamificacion/mundos`)
       .flush({
         success: true,
         data: {

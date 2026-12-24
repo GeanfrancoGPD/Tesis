@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment';
 import { ApiResponse } from '../interfaces/api.interface';
 import { SesionMundo } from '../interfaces/level.interface';
 import { RespuestaCompletarSesion, SesionDetalle } from '../interfaces/session-content.interface';

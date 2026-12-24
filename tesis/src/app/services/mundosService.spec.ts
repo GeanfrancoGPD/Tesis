@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { environment } from '../../environments/environment';
 import { MundosService } from './mundosService';
 
 describe('MundosService', () => {
@@ -21,7 +22,7 @@ describe('MundosService', () => {
     let response: unknown;
     service.obtenerMundos().subscribe((data) => (response = data));
 
-    const request = httpTesting.expectOne('http://localhost:5000/api/mundos/progreso');
+    const request = httpTesting.expectOne(`${environment.API_URL}mundos/progreso`);
     expect(request.request.method).toBe('GET');
     expect(request.request.withCredentials).toBe(true);
     request.flush({

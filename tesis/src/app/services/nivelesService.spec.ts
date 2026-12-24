@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { NivelesService } from './nivelesService';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 describe('NivelesService', () => {
   let service: NivelesService;
@@ -24,7 +25,7 @@ describe('NivelesService', () => {
     service.obtenerSesiones(mundoId).subscribe((data) => (sessions = data));
 
     const request = httpTesting.expectOne(
-      `http://localhost:5000/api/sesiones/mundo/${mundoId}`,
+      `${environment.API_URL}sesiones/mundo/${mundoId}`,
     );
     expect(request.request.method).toBe('GET');
     expect(request.request.withCredentials).toBe(true);
@@ -39,7 +40,7 @@ describe('NivelesService', () => {
     service.obtenerDetalleSesion(sesionId).subscribe((detalle) => (response = detalle));
 
     const request = httpTesting.expectOne(
-      `http://localhost:5000/api/sesiones/${sesionId}/detalle`,
+      `${environment.API_URL}sesiones/${sesionId}/detalle`,
     );
     expect(request.request.method).toBe('GET');
     expect(request.request.withCredentials).toBe(true);
@@ -64,7 +65,7 @@ describe('NivelesService', () => {
     const responsePromise = firstValueFrom(service.completarSesion(sesionId, true, 100));
 
     const request = httpTesting.expectOne(
-      `http://localhost:5000/api/sesiones/${sesionId}/completar`,
+      `${environment.API_URL}sesiones/${sesionId}/completar`,
     );
     expect(request.request.method).toBe('POST');
     expect(request.request.withCredentials).toBe(true);

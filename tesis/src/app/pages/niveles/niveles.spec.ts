@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { Niveles } from './niveles';
 
 describe('Niveles', () => {
@@ -32,7 +33,7 @@ describe('Niveles', () => {
     fixture = TestBed.createComponent(Niveles);
     component = fixture.componentInstance;
     httpTesting
-      .expectOne('http://localhost:5000/api/gamificacion/mundos')
+      .expectOne(`${environment.API_URL}gamificacion/mundos`)
       .flush({
         success: true,
         data: {
@@ -56,7 +57,7 @@ describe('Niveles', () => {
         },
       });
     httpTesting
-      .expectOne(`http://localhost:5000/api/gamificacion/mundos/${mundoId}/sesiones`)
+      .expectOne(`${environment.API_URL}gamificacion/mundos/${mundoId}/sesiones`)
       .flush({
         success: true,
         data: [
